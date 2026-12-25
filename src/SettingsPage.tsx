@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import AccountSettings, { type SyncControls, type SyncPanel } from './AccountSettings'
 import DataBackup from './DataBackup'
 import TimetableSettings from './TimetableSettings'
 import { type TimetableSettings as Settings } from './TimetableStorage'
@@ -8,9 +9,11 @@ type Props = {
   timetableSettings: Settings
   onSaveTimetableSettings: (settings: Settings) => void
   loadError?: string
-}
+  syncPanel?: SyncPanel
+  settingsVersion: number
+} & SyncControls
 
-function SettingsPage({ timetableSettings, onSaveTimetableSettings, loadError = '' }: Props) {
+function SettingsPage({ timetableSettings, onSaveTimetableSettings, loadError = '', syncPanel, settingsVersion, ...controls }: Props) {
   const [weeklyStartError, setWeeklyStartError] = useState('')
 
   function changeWeeklyStartHour(hour: number) {
@@ -29,7 +32,9 @@ function SettingsPage({ timetableSettings, onSaveTimetableSettings, loadError = 
         <h1 className="card-title">設定</h1>
       </div>
 
-      <TimetableSettings settings={timetableSettings} onSave={onSaveTimetableSettings} loadError={loadError} />
+      {syncPanel && <AccountSettings panel={syncPanel} controls={controls} />}
+      <TimetableSettings key={settingsVersion}
+        settings={timetableSettings} onSave={onSaveTimetableSettings} loadError={loadError} />
 
       <section className="card weekly-start-settings">
         <h2 className="card-title">週間予定</h2>
@@ -48,13 +53,15 @@ function SettingsPage({ timetableSettings, onSaveTimetableSettings, loadError = 
         {(loadError || weeklyStartError) && <p className="weekly-editor-error" role="alert">{loadError || weeklyStartError}</p>}
       </section>
 
-      <DataBackup />
+      {!syncPanel && <AccountSettings />}
+      <DataBackup syncAvailable={!!syncPanel} />
 
       <section className="card settings-about">
         <p className="section-label">アプリについて</p>
         <h2 className="card-title">Margin</h2>
         <p className="supporting-text">
-          個人用の課題・週間管理PWAです。ホーム画面から起動でき、オフラインでも利用できます。記録は端末ごとに保存され、別の端末へ自動同期されません。
+          個人用の課題・週間管理PWAです。ホーム画面から起動でき、オフラインでも利用できます。
+          {syncPanel ? '記録はこの端末に保存されます。同期を設定すると同じ本人アカウントの端末で共有できます。' : '記録は端末ごとに保存され、別の端末へ自動同期されません。'}
         </p>
       </section>
     </div>

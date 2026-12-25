@@ -1,3 +1,4 @@
+import { MarginButton } from './ui/MarginControls'
 import { useEffect, useRef, useState } from 'react'
 import { storageFailureMessage } from './StorageSafety'
 import LoosePlanPanel from './LoosePlans'
@@ -12,6 +13,7 @@ type Props = {
   date: string
   mode?: 'today' | 'create' | 'edit'
   backLabel?: string
+  recordOnly?: boolean
   record?: DailyRecord
   loadError: string
   loosePlans: LoosePlan[]
@@ -69,13 +71,15 @@ function DurationFields({ id, label, value, disabled = false, error, onChange }:
 }
 
 function EndOfDay({
-  date, mode = 'today', backLabel = '今日へ戻る', record, loadError, loosePlans, loosePlansLoadError = '', onBack, onSave, habits,
+  date, mode = 'today', backLabel = '今日へ戻る', recordOnly = false, record, loadError, loosePlans, loosePlansLoadError = '', onBack, onSave, habits,
   onSaveLoosePlan, onDeleteLoosePlan, onToggleLoosePlanComplete,
 }: Props) {
   const [screenTime, setScreenTime] = useState(() => toTimeInput(record?.screenTimeMinutes))
   const [unintendedTime, setUnintendedTime] = useState(() => toTimeInput(record?.unintendedMinutes))
   const [insight, setInsight] = useState(record?.insight ?? '')
-  const [savedPlans, setSavedPlans] = useState(() => record?.loosePlans.map((plan) => ({ ...plan })) ?? [])
+  const [savedPlans, setSavedPlans] = useState(() => (
+    record?.loosePlans ?? (recordOnly ? loosePlans.filter((plan) => plan.date === date) : [])
+  ).map((plan) => ({ ...plan })))
   const [tomorrowDate] = useState(() => getLocalDate(1))
   const [dateChanged, setDateChanged] = useState(false)
   const [screenError, setScreenError] = useState('')
@@ -84,15 +88,13 @@ function EndOfDay({
   const [message, setMessage] = useState('')
   const [loosePlanError, setLoosePlanError] = useState('')
   const insightRef = useRef<HTMLTextAreaElement>(null)
-  const displayedPlans = mode === 'edit' ? savedPlans : loosePlans.filter((plan) => plan.date === date)
+  const usesPlanSnapshot = mode === 'edit' || recordOnly
+  const displayedPlans = usesPlanSnapshot ? savedPlans : loosePlans.filter((plan) => plan.date === date)
   const screenTimeIsEmpty = screenTime.hours.trim() === '' && screenTime.minutes.trim() === ''
 
   useEffect(() => {
-    if (mode === 'edit') return
     function checkDate() {
-      if (mode === 'today' ? date !== getLocalDate() : !canCreateDailyRecord(date)) {
-        setDateChanged(true)
-      }
+      setDateChanged(mode === 'today' ? date !== getLocalDate() : !canCreateDailyRecord(date))
     }
     const intervalId = window.setInterval(checkDate, 60000)
     window.addEventListener('focus', checkDate)
@@ -115,7 +117,7 @@ function EndOfDay({
   }, [insight])
 
   function checkDateBeforeAction() {
-    if (mode === 'edit' || (mode === 'today' ? date === getLocalDate() : canCreateDailyRecord(date))) {
+    if (mode === 'today' ? date === getLocalDate() : canCreateDailyRecord(date)) {
       return true
     }
     setDateChanged(true)
@@ -182,7 +184,7 @@ function EndOfDay({
         <p className="card end-of-day-date-notice" role="alert">
           {mode === 'today'
             ? '日付が変わりました。内容を確認するため、一日の終わりを開き直してください。'
-            : '日付が変わり、この日の記録を新しく作成できる期間を過ぎました。'}
+            : '未来の日付の記録は保存できません。日付を選び直してください。'}
         </p>
       ) : (
         <>
@@ -193,9 +195,9 @@ function EndOfDay({
                 ? (mode === 'today' ? '今日のゆるい予定はありません。' : 'この日のゆるい予定はありません。')
                 : `${displayedPlans.length}件中${displayedPlans.filter((plan) => plan.completed).length}件を完了`}
             </p>
-            {mode !== 'edit' && !loosePlansLoadError && <p className="supporting-text end-of-day-save-hint">予定の変更はすぐに保存されます。</p>}
+            {!usesPlanSnapshot && !loosePlansLoadError && <p className="supporting-text end-of-day-save-hint">予定の変更はすぐに保存されます。</p>}
             {((mode !== 'edit' && loosePlansLoadError) || loosePlanError) && <p className="storage-message" role="alert">{(mode !== 'edit' && loosePlansLoadError) || loosePlanError}</p>}
-            {mode === 'edit' && <p className="supporting-text">保存された予定の完了状態だけを訂正できます。元の予定には反映されません。</p>}
+            {usesPlanSnapshot && <p className="supporting-text">完了状態の変更は、この日の記録を保存すると反映されます。</p>}
             {dayPeriods.map((period) => {
               const plans = displayedPlans.map((plan, index) => ({ plan, index }))
                 .filter(({ plan }) => plan.dayPeriod === period.value)
@@ -209,7 +211,7 @@ function EndOfDay({
                         aria-pressed={plan.completed}
                         onClick={() => {
                           if (checkDateBeforeAction()) {
-                            if (mode === 'edit') {
+                            if (usesPlanSnapshot) {
                               setSavedPlans((currentPlans) => currentPlans.map((savedPlan, savedIndex) =>
                                 savedIndex === index ? { ...savedPlan, completed: !savedPlan.completed } : savedPlan))
                             } else {
@@ -227,7 +229,7 @@ function EndOfDay({
                         {plan.completed ? '✓' : '○'}
                       </button>
                       <span className="end-of-day-plan-title">{plan.title}</span>
-                      {mode === 'edit' && plan.memo && <span className="record-plan-memo">{plan.memo}</span>}
+                      {usesPlanSnapshot && plan.memo && <span className="record-plan-memo">{plan.memo}</span>}
                     </div>
                   ))}
                 </div>
@@ -237,8 +239,8 @@ function EndOfDay({
 
           {habits && <section className="card end-of-day-section habit-end-of-day">
             <h2 className="closing-title">{date === getLocalDate() ? '今日の習慣' : 'この日の習慣'}</h2>
-            {isRecentHabitDate(date) && <p className="supporting-text">習慣は選ぶとすぐに保存されます。</p>}
-            <HabitDayList controller={habits} targetDate={date} compact />
+            {!recordOnly && isRecentHabitDate(date) && <p className="supporting-text">習慣は選ぶとすぐに保存されます。</p>}
+            <HabitDayList controller={habits} targetDate={date} compact viewOnly={recordOnly} />
           </section>}
 
           <section className="card end-of-day-section">
@@ -280,10 +282,11 @@ function EndOfDay({
           <div className="end-of-day-save">
             {loadError && <p className="end-of-day-error" role="alert">{loadError}</p>}
             {saveError && <p className="end-of-day-error" role="alert">{saveError}</p>}
-            <button className="primary-button" type="button" onClick={save}>
+            <MarginButton tone="primary" type="button" onClick={save} disabled={!!loadError}>
               {mode === 'edit' ? '変更を保存する' : mode === 'create' ? 'この日を記録する'
                 : record ? '今日の記録を更新する' : '今日を記録する'}
-            </button>
+            </MarginButton>
+            {recordOnly && <MarginButton tone="ghost" type="button" onClick={onBack}>キャンセル</MarginButton>}
             {message && <p className="supporting-text" role="status">{message}</p>}
             <p className="supporting-text">{mode === 'edit'
               ? '予定の完了状態・時間・気づきを保存します。'

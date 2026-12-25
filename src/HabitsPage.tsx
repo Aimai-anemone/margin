@@ -1,3 +1,4 @@
+import { MarginButton } from './ui/MarginControls'
 import { useState } from 'react'
 import { habitSteps, habitWeekdays, type Habit, type HabitDraft } from './HabitStorage'
 import { storageFailureMessage } from './StorageSafety'
@@ -141,15 +142,15 @@ function HabitManager({ controller, onBack, onDaily }: Props & { onDaily: () => 
           <p className="supporting-text">習慣名・各内容は200文字、きっかけは10,000文字までです。</p>
           {error && <p className="storage-message" role="alert">{error}</p>}
           <div className="habit-actions">
-            <button className="primary-button" type="submit" disabled={!!controller.error}>保存する</button>
-            <button className="cancel-button" type="button" onClick={() => {
+            <MarginButton tone="primary" type="submit" disabled={!!controller.error}>保存する</MarginButton>
+            <MarginButton tone="ghost" type="button" onClick={() => {
               if (canClose()) { setEditor(null); setError('') }
-            }}>キャンセル</button>
+            }}>キャンセル</MarginButton>
           </div>
         </form>
       ) : (
         <>
-          {!controller.error && <button className="primary-button" type="button" onClick={() => openEditor()}>習慣を追加する</button>}
+          {!controller.error && <MarginButton tone="primary" type="button" onClick={() => openEditor()}>習慣を追加する</MarginButton>}
           {(['active', 'paused'] as const).map((status) => {
             const items = habits.filter((habit) => habit.status === status)
             return items.length > 0 && <section className="card habit-group" key={status}>
@@ -159,7 +160,7 @@ function HabitManager({ controller, onBack, onDaily }: Props & { onDaily: () => 
                 <p className="supporting-text">{frequencyLabel(habit)}</p>
                 {status === 'active' && habit.trigger && <p className="habit-trigger-preview">{habit.trigger}</p>}
                 <div className="habit-actions habit-item-actions">
-                  <button className="secondary-button" type="button" disabled={!!controller.error} onClick={() => openEditor(habit)}>編集する</button>
+                  <MarginButton tone="secondary" type="button" disabled={!!controller.error} onClick={() => openEditor(habit)}>編集する</MarginButton>
                   <button className={status === 'active' ? 'secondary-button' : 'primary-button'} type="button" disabled={!!controller.error} onClick={() => perform(
                     () => controller.changeStatus(habit.id, status === 'active' ? 'paused' : 'active'),
                     status === 'active' ? '習慣を休止しました。' : '習慣を再開しました。',
@@ -180,9 +181,9 @@ function HabitManager({ controller, onBack, onDaily }: Props & { onDaily: () => 
               <p className="supporting-text">元に戻すと休止中になります。再開すると使用中に戻ります。</p>
               {habits.filter((habit) => habit.status === 'hidden').map((habit) => <div className="habit-item" key={habit.id}>
                 <h3>{habit.name}</h3>
-                <button className="secondary-button" type="button" disabled={!!controller.error} onClick={() => perform(
+                <MarginButton tone="secondary" type="button" disabled={!!controller.error} onClick={() => perform(
                   () => controller.changeStatus(habit.id, 'paused'), '習慣を休止中へ戻しました。',
-                )}>元に戻す</button>
+                )}>元に戻す</MarginButton>
                 <button className="delete-button habit-delete" type="button" disabled={!!controller.error} onClick={() => remove(habit)}>完全に削除する</button>
               </div>)}
             </div>}

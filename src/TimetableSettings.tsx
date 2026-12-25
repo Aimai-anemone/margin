@@ -1,3 +1,4 @@
+import { MarginButton } from './ui/MarginControls'
 import { Fragment, useState } from 'react'
 import {
   MAX_PERIODS, isTimetableSettings, validatePeriodTimes,
@@ -41,7 +42,9 @@ function TimetableSettings({ settings, onSave, loadError = '' }: Props) {
   }
 
   return (
-    <section className="card timetable-settings">
+    <section className="card timetable-settings" data-sync-draft={
+      draft.dayMode !== settings.dayMode || draft.periodCount !== settings.periodCount ||
+      JSON.stringify(draft.periods) !== JSON.stringify(settings.periods) || undefined}>
       <h2 className="card-title">時間割の設定</h2>
       <p className="supporting-text">
         表示する曜日と時限を選びます。表示を減らしても、授業は残ります。
@@ -104,7 +107,7 @@ function TimetableSettings({ settings, onSave, loadError = '' }: Props) {
         時限同士は重ならない順に設定してください。終了と次の開始が同時刻でも保存できます。
       </p>
       {(loadError || error) && <p className="weekly-editor-error" role="alert">{loadError || error}</p>}
-      <button className="primary-button" type="button" onClick={save} disabled={!!loadError}>設定を保存する</button>
+      <MarginButton tone="primary" type="button" onClick={save} disabled={!!loadError}>設定を保存する</MarginButton>
       {message && <p className="supporting-text" role="status">{message}</p>}
     </section>
   )

@@ -1,4 +1,5 @@
 import { restoreBackupValues } from './BackupRestore'
+import { notifySaved } from './SyncEvents'
 import { isValidRecordDate } from './DailyRecordStorage'
 import { getLocalDate } from './LoosePlanStorage'
 import { createId } from './IdGeneration'
@@ -217,6 +218,7 @@ export function deleteHiddenHabit(id: string, storage?: SafeStorage): HabitData 
     throw new StorageSafetyError(quota ? 'quota' : 'write',
       `習慣を完全削除できませんでした。元のデータは維持されています。${quota ? '保存容量が不足している可能性があります。' : ''}ブラウザーの保存設定を確認し、もう一度お試しください。`)
   }
+  if (!storage) notifySaved()
   return { habits, records }
 }
 

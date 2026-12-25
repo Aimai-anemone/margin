@@ -1,3 +1,4 @@
+import { MarginButton } from './ui/MarginControls'
 import { useState } from 'react'
 import LoosePlanPanel from './LoosePlans'
 import { type LoosePlan } from './LoosePlanStorage'
@@ -511,20 +512,20 @@ function WeeklySchedule({
           </div>
 
           <div className="editor-actions">
-            <button
-              className="primary-button"
+            <MarginButton
+              tone="primary"
               type="button"
               onClick={saveSchedule}
             >
               保存する
-            </button>
-            <button
-              className="cancel-button"
+            </MarginButton>
+            <MarginButton
+              tone="ghost"
               type="button"
               onClick={cancelEditingSchedule}
             >
               やめる
-            </button>
+            </MarginButton>
           </div>
 
           {editingScheduleId !== null && (

@@ -5,10 +5,10 @@ import { storageFailureMessage } from './StorageSafety'
 import { type HabitsController } from './useHabits'
 import HabitQuickRow from './HabitQuickRow'
 
-type Props = { controller: HabitsController; initialHabitId?: string | null; onBack?: () => void; onManage?: () => void; targetDate?: string; compact?: boolean }
+type Props = { controller: HabitsController; initialHabitId?: string | null; onBack?: () => void; onManage?: () => void; targetDate?: string; compact?: boolean; viewOnly?: boolean }
 const formatDate = (date: string) => new Intl.DateTimeFormat('ja-JP', { month: 'long', day: 'numeric', weekday: 'short' }).format(new Date(`${date}T12:00:00`))
 
-export default function HabitDayList({ controller, initialHabitId, onBack, onManage, targetDate, compact = false }: Props) {
+export default function HabitDayList({ controller, initialHabitId, onBack, onManage, targetDate, compact = false, viewOnly = false }: Props) {
   const [selectedDate, setDate] = useState(() => getLocalDate())
   const date = targetDate ?? selectedDate
   const [selectedId, setSelectedId] = useState<string | null>(initialHabitId ?? null)
@@ -19,7 +19,7 @@ export default function HabitDayList({ controller, initialHabitId, onBack, onMan
   const habit = items.find((item) => item.id === selectedId)
   const record = habit && controller.data.records.find((item) => item.habitId === habit.id && item.date === date)
   const inRange = isRecentHabitDate(date)
-  const readOnly = compact && !inRange
+  const readOnly = viewOnly || (compact && !inRange)
   const savedRecords = controller.data.records.filter((item) => item.date === date)
 
   function saveForHabit(habitId: string, result: HabitResult) {
@@ -65,7 +65,7 @@ export default function HabitDayList({ controller, initialHabitId, onBack, onMan
       </div>
     </header>}
     {!compact && !inRange && <p className="supporting-text">{formatDate(date)}</p>}
-    {!inRange && <p className="supporting-text">{readOnly ? 'この日の習慣記録は閲覧のみです。' : '日付が変わり、この日の習慣を記録できる期間を過ぎました。'}</p>}
+    {(readOnly || !inRange) && <p className="supporting-text">{readOnly ? 'この日の習慣記録は閲覧のみです。' : '日付が変わり、この日の習慣を記録できる期間を過ぎました。'}</p>}
     {(controller.error || error) && <p className="storage-message" role="alert">{controller.error || error}</p>}
     {message && <p className="supporting-text" role="status">{message}</p>}
     {!controller.error && (readOnly ? (

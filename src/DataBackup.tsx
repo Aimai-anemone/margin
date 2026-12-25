@@ -1,3 +1,4 @@
+import { MarginButton } from './ui/MarginControls'
 import {
   useRef,
   useState,
@@ -5,6 +6,7 @@ import {
 } from 'react'
 import { MAX_BACKUP_FILE_SIZE, isValidBackupData, prepareBackupForRestore, type BackupData } from './BackupValidation'
 import { backupRestoreMessage, restoreBackupValues } from './BackupRestore'
+import { beforeBackupRestore } from './SyncEvents'
 import {
   HABITS_STORAGE_KEY, HABIT_RECORDS_STORAGE_KEY, readHabitData,
   loadHabitState, loadHabitRecordState, habitRecoveryRequired, clearHabitRecoveryAfterRestore,
@@ -120,7 +122,7 @@ function downloadBackup() {
   URL.revokeObjectURL(downloadUrl)
 }
 
-function DataBackup() {
+function DataBackup({ syncAvailable = false }: { syncAvailable?: boolean }) {
   const restoreInputRef =
     useRef<HTMLInputElement>(null)
 
@@ -193,6 +195,10 @@ async function restoreBackup(
       return
     }
 
+    try { beforeBackupRestore() } catch {
+      setRestoreMessage('同期状態を確認できないため復元を中止しました。設定で同期・復旧の確認を終えてからお試しください。')
+      return
+    }
     const restoredSettings = parsedBackup.timetableSettings ?? createDefaultTimetableSettings()
     const restoredCourses = parsedBackup.courses.map((course) =>
       parseCourse(course, restoredSettings.legacyAcademicYear),
@@ -255,8 +261,8 @@ async function restoreBackup(
 
       <div className="data-backup-action">
         <p className="supporting-text">現在のデータをファイルに保存します。</p>
-        <button
-          className="primary-button"
+        <MarginButton
+          tone="primary"
           type="button"
           onClick={() => {
             try {
@@ -268,12 +274,12 @@ async function restoreBackup(
           }}
         >
           バックアップを書き出す
-        </button>
+        </MarginButton>
       </div>
       <div className="data-backup-action data-backup-restore">
         <p className="supporting-text">選んだバックアップの内容で、現在のデータを置き換えます。復元前に現在のデータをバックアップしてください。</p>
-        <button
-          className="secondary-button"
+        <MarginButton
+          tone="secondary"
           type="button"
           onClick={() => {
             setRestoreMessage('')
@@ -281,7 +287,7 @@ async function restoreBackup(
           }}
         >
           バックアップから復元する
-        </button>
+        </MarginButton>
       </div>
 
       <input
@@ -298,7 +304,8 @@ async function restoreBackup(
         </p>
       )}
       <p className="supporting-text data-storage-notice">
-        Marginのデータはこの端末のブラウザー内に保存され、別の端末へ自動同期されません。ブラウザーのWebサイトデータを削除すると記録が消える可能性があります。バックアップには個人データが平文で含まれるため、定期的に書き出し、安全な場所に保管してください。
+        {syncAvailable ? '復元時は自動同期を止めます。復元後は端末と保存先の内容を比較してください。' : 'Marginのデータはこの端末のブラウザー内に保存され、別の端末へ自動同期されません。'}
+        ブラウザーのWebサイトデータを削除すると記録が消える可能性があります。バックアップには個人データが平文で含まれるため、定期的に書き出し、安全な場所に保管してください。
       </p>
     </section>
   )

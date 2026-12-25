@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
+import { MarginButton, MarginTheme, MarginTextInput } from './ui/MarginControls'
+import { useEffect, useEffectEvent, useState } from 'react'
 import TasksPage from './TasksPage'
 import WeeklySchedule from './WeeklySchedule'
 import LoosePlanPanel from './LoosePlans'
 import SettingsPage from './SettingsPage'
+import type { SyncPanel } from './AccountSettings'
 import EndOfDay from './EndOfDay'
 import RecordsPage from './RecordsPage'
 import FiveMinuteStart from './FiveMinuteStart'
@@ -23,10 +25,18 @@ import {
   type LoosePlan,
 } from './LoosePlanStorage'
 import './App.css'
+import './ui/MarginPolish.css'
 
 type ActiveTab = 'today' | 'tasks' | 'weekly' | 'records' | 'settings'
 
-function App() {
+function App({ syncPanel, listenForSync }: {
+  syncPanel?: SyncPanel
+  listenForSync?: (receive: (fields: string[]) => void) => () => void
+}) {
+  const [syncing, setSyncing] = useState(false)
+  const [tasksVersion, setTasksVersion] = useState(0)
+  const [weekVersion, setWeekVersion] = useState(0)
+  const [settingsVersion, setSettingsVersion] = useState(0)
   const [entryState, setEntryState] = useState(loadEntryState)
   const entry = entryState.data
   const [entryError, setEntryError] = useState('')
@@ -178,6 +188,7 @@ function App() {
     setIsShowingFiveMinute(false)
     if (tab === 'records' || tab === 'today') reloadRecords()
     setActiveTab(tab)
+    window.scrollTo({ top: 0 })
   }
 
   function reloadRecords() {
@@ -185,6 +196,26 @@ function App() {
     setDailyRecordState(latest)
     return latest
   }
+
+  function refreshSyncedData() {
+    const settings = loadTimetableSettingsState()
+    setEntryState(loadEntryState())
+    setLoosePlanState(loadLoosePlanState())
+    setTimetableState(settings)
+    reloadRecords()
+    habits.refresh()
+    void fiveMinute.refresh()
+    if (JSON.stringify(settings.data) !== JSON.stringify(timetableSettings)) {
+      setSettingsVersion(version => version + 1)
+    }
+  }
+
+  const receiveSync = useEffectEvent((fields: string[]) => {
+    refreshSyncedData()
+    if (fields.includes('tasks') || fields.includes('courses')) setTasksVersion(v => v + 1)
+    if (fields.includes('weeklySchedules')) setWeekVersion(v => v + 1)
+  })
+  useEffect(() => listenForSync?.(fields => receiveSync(fields)), [listenForSync])
 
   function saveRecord(record: DailyRecordInput, operation: 'create' | 'update') {
     const records = saveDailyRecord(record, operation)
@@ -231,7 +262,7 @@ function App() {
   const isTodayDedicated = activeTab === 'today' && (isShowingHabits || isShowingFiveMinute || endOfDayDate !== null)
 
   return (
-    <div className="app">
+    <MarginTheme><div className="app">
       {!isTodayDedicated && <header className={`app-header${activeTab === 'today' ? ' today-app-header' : ''}`}>
         {activeTab === 'today' ? <TodayHeader date={todayDate}
           records={dailyRecordState.records} loadError={dailyRecordState.error}
@@ -281,37 +312,33 @@ function App() {
 
           {isEditingEntry ? (
             <div className="entry-editor">
-              <label className="input-label" htmlFor="entry-input">
-                最初に何をしますか？
-              </label>
-
-              <input
+              <MarginTextInput
                 id="entry-input"
-                className="entry-input"
-                type="text"
+                label="最初に何をしますか？"
+                size="lg"
                 value={entryDraft}
-                onChange={(event) => setEntryDraft(event.target.value)}
+                onChange={setEntryDraft}
                 placeholder="例：英語課題のPDFを開く"
-                autoFocus
+                hasAutoFocus
               />
 
               <div className="editor-actions">
-                <button
-                  className="primary-button"
+                <MarginButton
+                  tone="primary"
                   type="button"
                   onClick={saveEntry}
                   disabled={entryDraft.trim() === ''}
                 >
                   保存する
-                </button>
+                </MarginButton>
 
-                <button
-                  className="cancel-button"
+                <MarginButton
+                  tone="ghost"
                   type="button"
                   onClick={cancelEditingEntry}
                 >
                   やめる
-                </button>
+                </MarginButton>
               </div>
 
               {entry && (
@@ -336,14 +363,15 @@ function App() {
                   : '次に迷わないよう、最初の一歩だけを決めます。'}
               </p>
 
-              <button
-                className="secondary-button today-entry-open"
+              <MarginButton
+                tone="primary"
+                className="today-entry-open"
                 type="button"
                 onClick={startEditingEntry}
                 disabled={entryState.status === 'error'}
               >
                 {entry ? '入口を変更する' : '入口を決める'}
-              </button>
+              </MarginButton>
             </>
           )}
           </section>
@@ -386,11 +414,11 @@ function App() {
           <p className="today-five-minute-count" aria-label={`今日、${fiveMinuteCount}回取り組みました`}>{fiveMinuteCount}<span>回</span></p>
           {fiveMinute.error && <p className="five-minute-entry-message" role="alert">{fiveMinute.error}</p>}
           {fiveMinute.notice && <p className="five-minute-entry-message" role="status">{fiveMinute.notice}</p>}
-          <button className="secondary-button" type="button" onClick={openFiveMinute}>
+          <MarginButton tone="secondary" type="button" onClick={openFiveMinute}>
             {fiveMinute.state.activeTimer
               ? fiveMinute.state.activeTimer.counted ? '5分の結果を見る' : '5分へ戻る'
               : '5分だけ始める'}
-          </button>
+          </MarginButton>
           </section>
 
           <section className="card end-of-day-entry">
@@ -401,9 +429,9 @@ function App() {
                 : '今日を静かに振り返り、明日の準備をします。'}
             </p>
             {dailyRecordState.error && <p className="end-of-day-error" role="alert">{dailyRecordState.error}</p>}
-            <button className="secondary-button" type="button" onClick={openEndOfDay}>
+            <MarginButton tone="secondary" type="button" onClick={openEndOfDay}>
               {todaysRecord ? '今日の記録を見直す' : '今日を振り返る'}
-            </button>
+            </MarginButton>
           </section>
           </>
           )}
@@ -417,7 +445,7 @@ function App() {
             role="region"
             aria-labelledby="tasks-tab"
           >
-            <TasksPage settings={timetableSettings} settingsLoadError={timetableState.error} onSettingsChange={updateTimetableSettings} />
+            <TasksPage key={tasksVersion} settings={timetableSettings} settingsLoadError={timetableState.error} onSettingsChange={updateTimetableSettings} />
           </div>
         )}
 
@@ -430,6 +458,7 @@ function App() {
           >
             {timetableState.error && <p className="weekly-editor-error" role="alert">{timetableState.error} 開始時刻は一時的な既定値で表示しています。</p>}
             <WeeklySchedule
+              key={weekVersion}
               startHour={timetableSettings.weeklyStartHour ?? 0}
               loosePlans={loosePlans}
               loosePlansLoadError={loosePlanState.error}
@@ -473,13 +502,16 @@ function App() {
             role="region"
             aria-labelledby="settings-tab"
           >
-            <SettingsPage timetableSettings={timetableSettings} loadError={timetableState.error} onSaveTimetableSettings={updateTimetableSettings} />
+            <SettingsPage timetableSettings={timetableSettings} loadError={timetableState.error} onSaveTimetableSettings={updateTimetableSettings}
+              syncPanel={syncPanel} settingsVersion={settingsVersion}
+              refresh={refreshSyncedData} busy={syncing} setBusy={setSyncing} />
           </div>
         )}
       </main>
 
       <nav
         className="bottom-navigation"
+        inert={syncing}
         aria-label="画面の切り替え"
       >
         <button
@@ -544,7 +576,7 @@ function App() {
           <span>設定</span>
         </button>
       </nav>
-    </div>
+    </div></MarginTheme>
   )
 }
 

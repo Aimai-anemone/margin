@@ -1,3 +1,4 @@
+import { MarginButton } from './ui/MarginControls'
 import {
   forwardRef,
   useImperativeHandle,
@@ -378,13 +379,13 @@ function deleteSelectedTask() {
     </div>
    {!isEditingSelectedTask && (
   <div className="task-detail-actions">
-    <button
-      className="secondary-button"
+    <MarginButton
+      tone="secondary"
       type="button"
       onClick={startEditingSelectedTask}
     >
       編集する
-    </button>
+    </MarginButton>
 
     <button
       className="complete-task-button"
@@ -513,22 +514,22 @@ function deleteSelectedTask() {
     </div>
 
     <div className="editor-actions">
-      <button
-        className="primary-button"
+      <MarginButton
+        tone="primary"
         type="button"
         onClick={saveEditedTask}
         disabled={taskDraft.title.trim() === ''}
       >
         変更を保存する
-      </button>
+      </MarginButton>
 
-      <button
-        className="cancel-button"
+      <MarginButton
+        tone="ghost"
         type="button"
         onClick={cancelEditingSelectedTask}
       >
         やめる
-      </button>
+      </MarginButton>
     </div>
   </div>
 )}
@@ -541,14 +542,14 @@ function deleteSelectedTask() {
             </p>
           )}
 
-          <button
-            className="secondary-button"
+          <MarginButton
+            tone="secondary"
             type="button"
             onClick={() => startAddingTask()}
             disabled={taskState.status === 'error'}
           >
             新しい課題を追加
-          </button>
+          </MarginButton>
         </>
       )}
 
@@ -684,17 +685,17 @@ function deleteSelectedTask() {
 </div>
 
           <div className="editor-actions">
-  <button
-    className="primary-button"
+  <MarginButton
+    tone="primary"
     type="button"
     onClick={addTask}
     disabled={taskDraft.title.trim() === ''}
   >
     保存する
-  </button>
+  </MarginButton>
 
-  <button
-    className="cancel-button"
+  <MarginButton
+    tone="ghost"
     type="button"
     onClick={() => {
       setTaskDraft(emptyTask)
@@ -703,7 +704,7 @@ function deleteSelectedTask() {
     }}
   >
     やめる
-  </button>
+  </MarginButton>
 </div>
         </div>
       )}

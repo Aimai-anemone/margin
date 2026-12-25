@@ -1,0 +1,210 @@
+/* App-only presentation. Timetable and weekly coordinate rules stay in App.css. */
+.app {
+  max-width: var(--margin-content-width);
+  padding-bottom: calc(var(--margin-nav-space) + env(safe-area-inset-bottom));
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.app .app-header {
+  padding: var(--space-5) var(--margin-page-padding) var(--space-4);
+}
+
+.app .main-content {
+  padding-inline: var(--margin-page-padding);
+  gap: var(--space-4);
+}
+
+.app .today-editorial-header { gap: var(--space-1); }
+.app .today-editorial-header .today-date {
+  font-size: var(--margin-date-size);
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+.app .today-editorial-header .app-name {
+  font-size: var(--font-size-body);
+  color: var(--color-text-muted);
+  margin-top: 0;
+}
+.app .today-kicker { letter-spacing: normal; }
+.app .today-scenery { margin-top: var(--space-2); max-width: var(--margin-scenery-width); width: 100%; }
+.app .today-memory-label { font-size: var(--font-size-caption); }
+.app .today-memory-text { color: var(--color-text); }
+
+.app .card-title,
+.app .closing-title,
+.app .loose-plan-panel-title { letter-spacing: normal; overflow-wrap: anywhere; }
+.app .supporting-text,
+.app .record-insight,
+.app .storage-message,
+.app .habit-trigger,
+.app .task-detail-step p { overflow-wrap: anywhere; line-height: var(--line-height-body); }
+.app .card { box-shadow: none; }
+.app .tab-panel { gap: var(--space-4); }
+.app .today-tab-panel { gap: 0; }
+
+.app .today-tab-panel > .today-entry-card {
+  padding: var(--space-4);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  margin-bottom: var(--space-2);
+}
+.app .today-entry-card .card-title { font-size: var(--font-size-title); line-height: 1.6; }
+.app .today-entry-card .entry-editor { padding: 0; border: 0; background: transparent; }
+.app .today-entry-card .supporting-text { margin-block: var(--space-2) var(--space-3); }
+.app .today-tab-panel > .card:not(.today-entry-card),
+.app .today-tab-panel > .loose-plan-panel {
+  padding-block: var(--space-4);
+  background: transparent;
+  border-radius: 0;
+}
+.app .habit-entry-names { margin-block: var(--space-2); }
+.app .habit-quick-row { min-width: 0; }
+.app .habit-quick-choices { gap: var(--space-1); }
+.app .habit-quick-choice {
+  flex: none;
+  min-width: var(--control-height-compact);
+  border-radius: var(--radius-segment);
+  padding-inline: var(--space-1);
+  font-size: var(--font-size-caption);
+}
+.app .habit-quick-choice[aria-pressed="true"] { font-weight: 700; }
+.app .today-five-minute-count { margin-block: var(--space-2); }
+.app .today-five-minute-count,
+.app .five-minute-clock { font-variant-numeric: tabular-nums; }
+
+.app .editor-actions { flex-wrap: wrap; gap: var(--space-2); }
+.app .editor-actions > .astryx-button { flex: 1; min-width: 0; }
+.app .astryx-button { max-width: 100%; font-size: var(--margin-action-size); }
+.app .astryx-button:focus-visible { outline-color: var(--focus-ring-color); }
+.app .astryx-text-input input { font-size: var(--font-size-input); }
+.app .astryx-text-input input:focus-visible { outline: none; }
+.app .astryx-text-input:focus-within {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+.app .entry-input {
+  min-height: var(--control-height-compact);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-input);
+  background: var(--color-control);
+  border-color: var(--color-border-input);
+  color: var(--color-text);
+}
+.app .entry-input:focus { border-color: var(--color-accent); }
+.app textarea.entry-input { line-height: var(--line-height-body); }
+.app .input-label { font-size: var(--font-size-label); font-weight: 600; }
+.app .secondary-button,
+.app .cancel-button {
+  min-height: var(--control-height-compact);
+  border-radius: var(--radius-control);
+  border-color: var(--color-border-control);
+  background: var(--color-control);
+  color: var(--color-accent-text);
+}
+.app .dedicated-page-back { padding-inline: 0; border: 0; background: transparent; }
+.app .end-of-day-header,
+.app .habit-page-heading,
+.app .five-minute-heading,
+.app .records-heading { gap: var(--space-2); }
+.app :is(.end-of-day-header, .habit-page-heading, .five-minute-heading, .records-heading) > .card-title {
+  font-size: var(--margin-title-size);
+}
+.app .end-of-day-section,
+.app .end-of-day-page > .loose-plan-panel {
+  border: 0;
+  border-top: var(--border-width) solid var(--color-border);
+  border-radius: 0;
+  padding: var(--space-4) 0;
+  background: transparent;
+}
+.app .end-of-day-time-field { gap: var(--space-2); }
+.app .end-of-day-save > .astryx-button { width: 100%; }
+.app .habit-day-card { background: var(--color-surface); border-radius: var(--radius-medium); }
+.app .task-list-item,
+.app .record-list-item {
+  background: transparent;
+  border: 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+  border-radius: 0;
+}
+.app .record-list-item { text-align: left; }
+.app .record-summary-card { background: var(--color-surface); }
+.app :is(.settings-page, .records-page, .tasks-page) > .card { padding: var(--space-card); }
+.app .settings-page .card-title { font-size: var(--font-size-title); }
+.app .habits-page .habit-editor,
+.app .settings-page > .card {
+  padding-inline: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.app .settings-page .timetable-period-settings {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.app .timetable-period-settings { gap: var(--space-2); }
+.app .data-backup-notes { color: var(--color-text-muted); }
+.app .course-timetable,
+.app .tasks-list-section,
+.app .weekly-schedule { padding-inline: 0; }
+
+/* Keep the three day periods together, with readable titles below the labels. */
+.app .today-tab-panel .loose-plan-compact-period {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--control-height-compact);
+  align-content: start;
+  gap: var(--space-1);
+}
+.app .today-tab-panel .loose-plan-compact-period-label {
+  grid-area: 1 / 1;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+.app .today-tab-panel .loose-plan-compact-plan-list,
+.app .today-tab-panel .loose-plan-compact-plan { display: contents; }
+.app .today-tab-panel .loose-plan-compact-complete-button {
+  grid-column: 2;
+  width: var(--control-height-compact);
+  height: var(--control-height-compact);
+}
+.app .today-tab-panel .loose-plan-compact-title-button,
+.app .today-tab-panel .loose-plan-compact-empty-button {
+  grid-column: 1 / -1;
+  min-height: var(--control-height-compact);
+  padding: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.app .bottom-navigation {
+  max-width: var(--margin-content-width);
+  padding: var(--space-2) var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  backdrop-filter: none;
+}
+.app .nav-item { min-height: var(--control-height); font-size: var(--font-size-caption); border-radius: var(--radius-control); }
+.app .nav-item.active { background: var(--color-accent-soft); color: var(--color-accent-text); font-weight: 700; }
+.app .nav-symbol { font-size: var(--font-size-body); }
+
+@media (min-width: 720px) {
+  .app .app-header,
+  .app .main-content { padding-inline: var(--space-6); }
+  .app .today-entry-card,
+  .app .entry-editor,
+  .app .loose-plan-editor,
+  .app .habit-editor,
+  .app .five-minute-setup { max-width: var(--margin-reading-width); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app *, .app *::before, .app *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+}

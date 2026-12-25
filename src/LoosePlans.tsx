@@ -1,3 +1,4 @@
+import { MarginButton } from './ui/MarginControls'
 import { useState } from 'react'
 import { storageFailureMessage } from './StorageSafety'
 import { createId } from './IdGeneration'
@@ -466,20 +467,20 @@ function LoosePlanPanel({
               </label>
 
               <div className="editor-actions">
-                <button
-                  className="primary-button"
+                <MarginButton
+                  tone="primary"
                   type="button"
                   onClick={savePlan}
                 >
                   保存する
-                </button>
-                <button
-                  className="cancel-button"
+                </MarginButton>
+                <MarginButton
+                  tone="ghost"
                   type="button"
                   onClick={cancelEditingPlan}
                 >
                   やめる
-                </button>
+                </MarginButton>
               </div>
 
               {editingPlanId !== null && (

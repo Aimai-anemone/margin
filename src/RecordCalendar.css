@@ -1,0 +1,136 @@
+.app .record-calendar-heading {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.record-calendar-heading .supporting-text {
+  grid-column: 1 / -1;
+}
+
+.app .record-calendar-dialog {
+  background: var(--color-page);
+  color: var(--color-text);
+  overscroll-behavior: contain;
+}
+
+.app .record-calendar-dialog::backdrop {
+  background: var(--color-page);
+}
+
+.record-calendar-overlay {
+  width: 100%;
+  max-width: var(--margin-reading-width, 100%);
+  margin-inline: auto;
+  padding-block: calc(var(--space-4) + env(safe-area-inset-top))
+    calc(var(--space-4) + env(safe-area-inset-bottom));
+  padding-inline: max(var(--space-4), env(safe-area-inset-left))
+    max(var(--space-4), env(safe-area-inset-right));
+}
+
+.record-calendar {
+  width: 100%;
+  max-width: calc(8 * var(--control-height-compact));
+  margin-inline: auto;
+  padding-block: var(--space-3);
+}
+
+.record-calendar-nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+}
+
+.record-calendar-nav .closing-title {
+  margin: 0;
+}
+
+.record-calendar-icon,
+.record-calendar-close,
+.record-calendar-day {
+  display: grid;
+  place-items: center;
+  min-height: var(--control-height-compact);
+  padding: 0;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-segment);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.record-calendar-icon {
+  width: var(--control-height-compact);
+}
+
+.record-calendar-close {
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-label);
+  color: var(--color-accent-text);
+}
+
+.record-calendar-toggle {
+  border-color: var(--color-border-control);
+  background: var(--color-control);
+  color: var(--color-accent-text);
+}
+
+.record-calendar-weekdays,
+.record-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.record-calendar-weekdays,
+.record-calendar-legend {
+  margin-block: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.record-calendar-day {
+  position: relative;
+  width: 100%;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.record-calendar-day[aria-current="date"] {
+  border-color: var(--color-selected-border);
+}
+
+.record-calendar-day[aria-pressed="true"] {
+  background: var(--color-selected-surface);
+  color: var(--color-accent-text);
+  font-weight: 700;
+}
+
+.record-calendar-day[data-recorded]::after {
+  position: absolute;
+  inset-block-end: var(--space-1);
+  width: var(--space-1);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.record-calendar-day:disabled,
+.record-calendar-icon:disabled {
+  color: var(--color-disabled-text);
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .record-calendar-day:not(:disabled):hover,
+  .record-calendar-icon:not(:disabled):hover,
+  .record-calendar-close:hover {
+    background: var(--color-accent-soft);
+  }
+}

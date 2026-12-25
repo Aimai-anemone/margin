@@ -1,0 +1,42 @@
+.app .sync-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-block: var(--space-2);
+  padding-block: var(--space-4);
+  border-block: var(--border-width) solid var(--color-border);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.app .sync-review :is(h3, h4, p, fieldset) { margin: 0; }
+.app .sync-review h3 { font-size: var(--font-size-title); }
+.app .sync-review [role="status"] { color: var(--color-accent-text); font-weight: 600; }
+.app .sync-compare { table-layout: fixed; border-collapse: collapse; width: 100%; font-size: var(--font-size-label); }
+.app .sync-compare caption { text-align: left; color: var(--color-text-muted); }
+.app .sync-compare :is(th, td) {
+  padding-block: var(--space-2);
+  padding-inline: var(--space-1);
+  vertical-align: top;
+  border-bottom: var(--border-width) solid var(--color-border);
+  text-align: right;
+}
+.app .sync-compare th:first-child { text-align: left; }
+.app .sync-review fieldset { border: 0; padding: 0; min-width: 0; }
+.app .sync-review legend { font-weight: 600; }
+.app .sync-review label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  border: var(--border-width) solid var(--color-border-input);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.app .sync-review input { accent-color: var(--color-accent-text); }
+.app .sync-review small { grid-column: 2; font-size: var(--font-size-label); white-space: pre-wrap; }
+.app .sync-review label:has(:checked) {
+  border-color: var(--color-selected-border);
+  background: var(--color-selected-surface);
+}
