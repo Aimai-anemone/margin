@@ -26,8 +26,17 @@ import {
 } from './LoosePlanStorage'
 import './App.css'
 import './ui/MarginPolish.css'
+import './ui/Responsive.css'
 
-type ActiveTab = 'today' | 'tasks' | 'weekly' | 'records' | 'settings'
+const tabs = [
+  { id: 'today', label: '今日', symbol: '●', icon: 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0' },
+  { id: 'tasks', label: '課題', symbol: '□', icon: 'M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 2h6v5H9zM8 14l3 3 5-6' },
+  { id: 'weekly', label: '週間', symbol: '△', icon: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M8 3v4m8-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1' },
+  { id: 'records', label: '記録', symbol: '◇', icon: 'M5 3h14v18H5zM9 3v18m3-13h4m-4 4h4' },
+  { id: 'settings', label: '設定', symbol: '○', icon: 'M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0m6 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0' },
+] as const
+
+type ActiveTab = typeof tabs[number]['id']
 
 function App({ syncPanel, listenForSync }: {
   syncPanel?: SyncPanel
@@ -262,7 +271,31 @@ function App({ syncPanel, listenForSync }: {
   const isTodayDedicated = activeTab === 'today' && (isShowingHabits || isShowingFiveMinute || endOfDayDate !== null)
 
   return (
-    <MarginTheme><div className="app">
+    <MarginTheme><div className="app workspace">
+      <nav className="bottom-navigation" inert={syncing} aria-label="画面の切り替え">
+        <p className="nav-brand">
+          <img src={`${import.meta.env.BASE_URL}pwa-window-192x192.png`} alt="" />
+          Margin
+        </p>
+        {tabs.map(({ id, label, symbol, icon }) => (
+          <button
+            key={id}
+            id={`${id}-tab`}
+            className={`nav-item ${activeTab === id ? 'active' : ''}`}
+            type="button"
+            aria-pressed={activeTab === id}
+            aria-controls={`${id}-panel`}
+            onClick={() => selectTab(id)}
+          >
+            <span className="nav-symbol" aria-hidden="true">{symbol}</span>
+            <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d={icon} />
+            </svg>
+            {label}
+          </button>
+        ))}
+      </nav>
       {!isTodayDedicated && <header className={`app-header${activeTab === 'today' ? ' today-app-header' : ''}`}>
         {activeTab === 'today' ? <TodayHeader date={todayDate}
           records={dailyRecordState.records} loadError={dailyRecordState.error}
@@ -311,7 +344,10 @@ function App({ syncPanel, listenForSync }: {
           {(entryState.error || entryError) && <p className="storage-message" role="alert">{entryState.error || entryError}</p>}
 
           {isEditingEntry ? (
-            <div className="entry-editor">
+            <form className="entry-editor" onSubmit={(event) => {
+              event.preventDefault()
+              saveEntry()
+            }}>
               <MarginTextInput
                 id="entry-input"
                 label="最初に何をしますか？"
@@ -325,8 +361,7 @@ function App({ syncPanel, listenForSync }: {
               <div className="editor-actions">
                 <MarginButton
                   tone="primary"
-                  type="button"
-                  onClick={saveEntry}
+                  type="submit"
                   disabled={entryDraft.trim() === ''}
                 >
                   保存する
@@ -342,15 +377,11 @@ function App({ syncPanel, listenForSync }: {
               </div>
 
               {entry && (
-  <button
-    className="delete-button"
-    type="button"
-    onClick={deleteEntry}
-  >
-    入口を削除する
-  </button>
-)}
-            </div>
+                <button className="delete-button" type="button" onClick={deleteEntry}>
+                  入口を削除する
+                </button>
+              )}
+            </form>
           ) : (
             <>
               <h1 className="card-title">
@@ -508,74 +539,6 @@ function App({ syncPanel, listenForSync }: {
           </div>
         )}
       </main>
-
-      <nav
-        className="bottom-navigation"
-        inert={syncing}
-        aria-label="画面の切り替え"
-      >
-        <button
-          id="today-tab"
-          className={`nav-item ${activeTab === 'today' ? 'active' : ''}`}
-          type="button"
-          aria-pressed={activeTab === 'today'}
-          aria-controls="today-panel"
-          onClick={() => selectTab('today')}
-        >
-          <span className="nav-symbol">●</span>
-          <span>今日</span>
-        </button>
-
-        <button
-          id="tasks-tab"
-          className={`nav-item ${activeTab === 'tasks' ? 'active' : ''}`}
-          type="button"
-          aria-pressed={activeTab === 'tasks'}
-          aria-controls="tasks-panel"
-          onClick={() => selectTab('tasks')}
-        >
-          <span className="nav-symbol">□</span>
-          <span>課題</span>
-        </button>
-
-        <button
-          id="weekly-tab"
-          className={`nav-item ${activeTab === 'weekly' ? 'active' : ''}`}
-          type="button"
-          aria-pressed={activeTab === 'weekly'}
-          aria-controls="weekly-panel"
-          onClick={() => selectTab('weekly')}
-        >
-          <span className="nav-symbol">△</span>
-          <span>週間</span>
-        </button>
-
-        <button
-          id="records-tab"
-          className={`nav-item ${activeTab === 'records' ? 'active' : ''}`}
-          type="button"
-          aria-pressed={activeTab === 'records'}
-          aria-controls="records-panel"
-          onClick={() => selectTab('records')}
-        >
-          <span className="nav-symbol">◇</span>
-          <span>記録</span>
-        </button>
-
-        <button
-          id="settings-tab"
-          className={`nav-item ${
-            activeTab === 'settings' ? 'active' : ''
-          }`}
-          type="button"
-          aria-pressed={activeTab === 'settings'}
-          aria-controls="settings-panel"
-          onClick={() => selectTab('settings')}
-        >
-          <span className="nav-symbol">○</span>
-          <span>設定</span>
-        </button>
-      </nav>
     </div></MarginTheme>
   )
 }

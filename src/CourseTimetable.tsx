@@ -113,9 +113,10 @@ function CourseTimetable({
           role="table"
           aria-label={`${settings.academicYear}年度 ${settings.term}学期の時間割`}
           style={{
-            gridTemplateColumns: `36px repeat(${weekdays.length}, minmax(0, 1fr))`,
+            gridTemplateColumns: `var(--period-width, 36px) repeat(${weekdays.length}, minmax(0, 1fr))`,
             gridTemplateRows: `42px repeat(${periods.length}, 90px)`,
-            minWidth: settings.dayMode === 'weekdays' ? 0 : `${36 + weekdays.length * 76}px`,
+            minWidth: settings.dayMode === 'weekdays' ? 0 :
+              `calc(var(--period-width, 36px) + ${weekdays.length} * var(--day-width, 76px))`,
           }}
         >
           <div role="row" className="course-timetable-grid-row">
