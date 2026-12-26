@@ -1,4 +1,5 @@
 import { dayPeriods, getLocalDate, type LoosePlan } from './LoosePlanStorage'
+import { notifySaved } from './SyncEvents'
 
 export const DAILY_RECORDS_STORAGE_KEY = 'margin-daily-records'
 // iPhoneとiPadの合計を扱えるよう、24時間ではなく48時間まで受け付ける。
@@ -37,8 +38,7 @@ export function isValidRecordDate(value: unknown): value is string {
 }
 
 export function canCreateDailyRecord(date: string) {
-  return isValidRecordDate(date) &&
-    [0, -1, -2].some((offset) => date === getLocalDate(offset))
+  return isValidRecordDate(date) && date <= getLocalDate()
 }
 
 function isMinutes(value: unknown): value is number | null {
@@ -110,6 +110,7 @@ export function writeDailyRecords(records: DailyRecord[]) {
   }
   try {
     localStorage.setItem(DAILY_RECORDS_STORAGE_KEY, JSON.stringify(records))
+    notifySaved()
   } catch {
     throw new Error('一日の記録を保存できませんでした。端末の空き容量や、ブラウザーの保存設定を確認してください。')
   }
@@ -119,6 +120,9 @@ export function saveDailyRecord(
   input: DailyRecordInput,
   operation: 'upsert' | 'create' | 'update' = 'upsert',
 ): DailyRecord[] {
+  if (!canCreateDailyRecord(input.date)) {
+    throw new Error('今日以前の実在する日付を選んでください。')
+  }
   // 保存直前にも読み直し、壊れたデータを空配列で上書きしない。
   const records = readDailyRecords()
   const existingRecord = records.find((record) => record.date === input.date)
@@ -126,10 +130,6 @@ export function saveDailyRecord(
   if (operation === 'update' && !existingRecord) {
     throw new Error('この日の記録が見つかりません。一覧へ戻って確認してください。')
   }
-  if (!existingRecord && !canCreateDailyRecord(input.date)) {
-    throw new Error('新しく記録できるのは、今日・昨日・2日前です。')
-  }
-
   if (operation === 'update' && existingRecord &&
     (input.loosePlans.length !== existingRecord.loosePlans.length ||
       input.loosePlans.some((plan, index) => {

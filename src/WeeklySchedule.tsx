@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { MarginButton } from './ui/MarginControls'
+import { useLayoutEffect, useRef, useState } from 'react'
 import LoosePlanPanel from './LoosePlans'
 import { type LoosePlan } from './LoosePlanStorage'
 import { loadWeeklyScheduleState, writeWeeklySchedules, weekdays, scheduleColors, type Weekday, type TimedSchedule } from './WeeklyScheduleStorage'
 import { requireStoredData, storageFailureMessage } from './StorageSafety'
+import { createId } from './IdGeneration'
 
 const HOUR_HEIGHT = 72
 const hours = Array.from({ length: 25 }, (_, hour) => hour)
@@ -166,6 +168,20 @@ function WeeklySchedule({
   const positionedSchedules = positionOverlappingSchedules(
     selectedSchedules,
   )
+  const calendarRef = useRef<HTMLDivElement>(null)
+  const firstMinutes = Math.min(...selectedSchedules.map(schedule =>
+    displaySegments(schedule, startHour)[0].startMinutes,
+  ))
+
+  // Only the two-column calendar scrolls independently. Keep the full day reachable.
+  useLayoutEffect(() => {
+    const calendar = calendarRef.current
+    if (!calendar || calendar.scrollHeight <= calendar.clientHeight) return
+    const firstTop = firstMinutes / 60 * HOUR_HEIGHT
+    calendar.scrollTop = Number.isFinite(firstTop) && firstTop > calendar.clientHeight / 2
+      ? Math.max(0, firstTop - 1.25 * HOUR_HEIGHT)
+      : 0
+  }, [selectedWeekday, firstMinutes, startHour])
   const todayWeekday = getWeekdayForDate(todayDate)
   const tomorrowWeekday = getWeekdayForDate(tomorrowDate)
   const loosePlanPanel =
@@ -248,8 +264,16 @@ function WeeklySchedule({
       return
     }
 
+    let id: string
+    try {
+      id = editingScheduleId ?? createId()
+    } catch (error) {
+      setScheduleError(storageFailureMessage(error))
+      return
+    }
+
     const nextSchedule: TimedSchedule = {
-      id: editingScheduleId ?? crypto.randomUUID(),
+      id,
       title: cleanedTitle,
       weekday: scheduleDraft.weekday,
       startTime: scheduleDraft.startTime,
@@ -294,6 +318,7 @@ function WeeklySchedule({
 
   return (
     <section className="card weekly-schedule">
+      <section className="weekly-controls" aria-label="曜日と予定の管理">
       <div className="weekly-schedule-intro">
         <div className="card-heading">
           <div>
@@ -502,20 +527,20 @@ function WeeklySchedule({
           </div>
 
           <div className="editor-actions">
-            <button
-              className="primary-button"
+            <MarginButton
+              tone="primary"
               type="button"
               onClick={saveSchedule}
             >
               保存する
-            </button>
-            <button
-              className="cancel-button"
+            </MarginButton>
+            <MarginButton
+              tone="ghost"
               type="button"
               onClick={cancelEditingSchedule}
             >
               やめる
-            </button>
+            </MarginButton>
           </div>
 
           {editingScheduleId !== null && (
@@ -530,7 +555,21 @@ function WeeklySchedule({
         </div>
       )}
 
-      <div className="weekly-calendar" aria-label={`${selectedWeekday}の予定`}>
+      {!isShowingEditor && scheduleState.status !== 'error' && (
+        <section className="weekly-agenda">
+          <h3 className="closing-title">{selectedWeekday}の予定</h3>
+          {selectedSchedules.length === 0 && <p className="supporting-text">毎週の予定はありません。</p>}
+          {selectedSchedules.map(schedule => (
+            <button key={schedule.id} type="button" onClick={() => startEditingSchedule(schedule)}>
+              <small>{schedule.startTime}〜{schedule.endTime}</small>
+              <strong>{schedule.title}</strong>
+            </button>
+          ))}
+        </section>
+      )}
+      </section>
+
+      <div className="weekly-calendar" ref={calendarRef} role="region" aria-label={`${selectedWeekday}の予定`}>
         <div className="weekly-time-labels" aria-hidden="true">
           {hours.map((hour) => (
             <span

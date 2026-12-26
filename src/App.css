@@ -728,6 +728,7 @@ select.entry-input {
   gap: var(--space-3);
 }
 
+.account-settings,
 .weekly-start-settings {
   display: grid;
   gap: var(--space-2);
@@ -749,6 +750,17 @@ select.entry-input {
   font-size: var(--font-size-input);
 }
 
+.account-settings .form-field,
+.account-settings .entry-input,
+.account-settings .entry-editor {
+  min-width: 0;
+}
+
+.account-settings .entry-input {
+  font-weight: 400;
+}
+
+.account-settings .supporting-text,
 .weekly-start-settings .supporting-text {
   margin: 0;
   line-height: 1.6;
@@ -3137,4 +3149,1360 @@ select.entry-input {
   .restore-task-button:active {
     transform: none;
   }
+}
+
+/* Quiet Precision: 今日・習慣・設定だけを行と文字階層で構成する。 */
+.today-app-header {
+  padding: 24px 20px 16px;
+}
+
+.today-editorial-header {
+  display: grid;
+  gap: 2px;
+}
+
+.today-scenery {
+  height: 64px;
+  min-width: 0;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--color-surface-subtle);
+}
+
+.today-scenery img {
+  display: block;
+  width: 100%;
+  height: 64px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.today-memory {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.today-memory-label {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.today-memory-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.today-kicker {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .12em;
+}
+
+.today-editorial-header .today-date {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(32px, 10vw, 44px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+
+.today-editorial-header .app-name {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+.tab-panel.today-tab-panel {
+  gap: 0;
+}
+
+.today-tab-panel > .card,
+.today-tab-panel > .loose-plan-panel {
+  min-width: 0;
+  padding: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.today-tab-panel .section-label {
+  color: var(--color-text-muted);
+  letter-spacing: .04em;
+}
+
+.today-tab-panel .card-title,
+.today-tab-panel .closing-title,
+.today-tab-panel .loose-plan-panel-title {
+  color: var(--color-text);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.today-entry-card .card-title {
+  font-size: 21px;
+}
+
+.today-tab-panel .supporting-text {
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.today-tab-panel .entry-editor {
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.today-tab-panel .primary-button,
+.today-tab-panel .secondary-button,
+.today-tab-panel .cancel-button,
+.habits-page .primary-button,
+.habits-page .secondary-button,
+.habits-page .cancel-button,
+.settings-page .primary-button,
+.settings-page .secondary-button,
+.settings-page .entry-input {
+  border-radius: 8px;
+}
+
+.today-tab-panel .primary-button:hover,
+.habits-page .primary-button:hover,
+.settings-page .primary-button:hover {
+  background: var(--color-accent);
+  filter: brightness(.92);
+}
+
+.today-tab-panel .today-entry-open,
+.today-tab-panel .habit-entry > .secondary-button,
+.today-tab-panel .today-five-minute-entry > .secondary-button,
+.today-tab-panel .end-of-day-entry > .secondary-button {
+  justify-self: start;
+  width: auto;
+  min-height: 44px;
+  padding-inline: 14px;
+}
+
+.today-tab-panel .loose-plan-compact-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.today-tab-panel .loose-plan-compact-period {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+
+.today-tab-panel .loose-plan-compact-plan-list {
+  padding-inline: 0;
+}
+
+.today-tab-panel .loose-plan-compact-period-label,
+.today-tab-panel .loose-plan-compact-title-button {
+  color: var(--color-text);
+}
+
+.today-tab-panel .loose-plan-compact-complete-button {
+  color: var(--color-accent);
+}
+
+.habit-entry-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.habit-entry-count {
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.today-tab-panel .habit-entry-names {
+  margin: 4px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.today-tab-panel .habit-entry-names li {
+  overflow: visible;
+  border-bottom: 1px solid var(--color-border);
+  white-space: normal;
+}
+
+.today-tab-panel .habit-entry-row {
+  color: var(--color-text);
+}
+
+.today-tab-panel .habit-entry-row span:first-child {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.today-five-minute-count {
+  margin: 0 0 12px;
+  color: var(--color-text);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.today-five-minute-count span {
+  margin-left: 4px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.habits-page {
+  gap: 12px;
+}
+
+.habits-page .habit-page-heading .card-title {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.habit-day-count {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 17px;
+}
+
+.habit-day-count strong {
+  color: var(--color-text);
+  font-size: 32px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.habits-page .habit-page-heading .habit-frequency-options,
+.habits-page .habit-date-picker {
+  gap: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.habits-page .habit-page-heading .habit-choice,
+.habits-page .habit-date-picker .habit-choice {
+  min-height: 48px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.habits-page .habit-page-heading .habit-choice[aria-pressed="true"],
+.habits-page .habit-date-picker .habit-choice[aria-pressed="true"] {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.habits-page > .habit-day-item,
+.habits-page > .habit-group {
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.habits-page > .habit-day-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.habits-page > .habit-day-item > .secondary-button {
+  grid-column: 2;
+  grid-row: 1;
+  width: auto;
+  min-height: 44px;
+  padding-inline: 12px;
+}
+
+.habits-page > .habit-day-item > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.habits-page .habit-record-editor {
+  gap: 8px;
+  padding-block: 16px;
+}
+
+.habits-page .habit-step-choice {
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.habits-page .habit-step-choice[aria-pressed="true"] {
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.habits-page .habit-rest-choice {
+  justify-self: start;
+  width: auto;
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.habits-page button:focus-visible {
+  outline-color: var(--focus-ring-color);
+}
+
+.habits-page .habit-editor {
+  border-radius: 10px;
+}
+
+.habits-page .habit-group .habit-item + .habit-item {
+  border-top-color: var(--color-border);
+}
+
+.habits-page .habit-hidden-toggle {
+  color: var(--color-accent);
+}
+
+.settings-page {
+  gap: 0;
+}
+
+.settings-page-heading {
+  padding: 0 0 16px;
+}
+
+.settings-page-heading .card-title {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.settings-page > .card {
+  padding: 18px 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.settings-page .card-title {
+  font-size: 17px;
+}
+
+.settings-page .section-label,
+.settings-page .supporting-text {
+  color: var(--color-text-muted);
+}
+
+.settings-page .entry-input {
+  background: var(--color-surface);
+  border-color: var(--color-border-input);
+  border-radius: 8px;
+}
+
+.settings-page .timetable-period-setting + .timetable-period-setting {
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.settings-page .data-backup-restore,
+.settings-page .data-storage-notice {
+  border-top-color: var(--color-border);
+}
+
+.settings-page .settings-about .card-title {
+  margin-bottom: 4px;
+}
+
+.bottom-navigation {
+  border-top-color: var(--color-border);
+  background: var(--color-surface);
+  backdrop-filter: none;
+}
+
+.nav-item.active {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+@media (min-width: 700px) {
+  .app {
+    border-color: var(--color-border);
+    border-radius: var(--radius-large);
+    box-shadow: none;
+  }
+
+  .bottom-navigation {
+    border-color: var(--color-border);
+    border-radius: 0 0 var(--radius-large) var(--radius-large);
+  }
+}
+
+/* Quiet Precision Phase 2: 記録と予定は行で読み進め、入力は淡い面で区別する。 */
+.end-of-day-page {
+  gap: 0;
+}
+
+.end-of-day-header {
+  gap: 4px;
+  padding: 0 0 18px;
+}
+
+.end-of-day-header .card-title,
+.five-minute-heading .card-title,
+.records-heading .card-title {
+  color: var(--color-text);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.end-of-day-date,
+.record-date {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.end-of-day-page > .end-of-day-section,
+.end-of-day-page > .loose-plan-panel,
+.end-of-day-page > .end-of-day-save {
+  min-width: 0;
+  margin: 0;
+  padding: 18px 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.end-of-day-page .closing-title {
+  color: var(--color-text);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.end-of-day-page .end-of-day-plan-group + .end-of-day-plan-group {
+  border-top: 1px solid var(--color-border);
+}
+
+.end-of-day-page .end-of-day-complete-button {
+  border-color: var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.end-of-day-page .end-of-day-input-group {
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+.end-of-day-page .end-of-day-time-field,
+.end-of-day-page .end-of-day-date-notice {
+  color: var(--color-text-muted);
+}
+
+.end-of-day-page .entry-input,
+.five-minute-page .entry-input,
+.tasks-list-section .entry-input,
+.weekly-schedule .entry-input {
+  border-color: var(--color-border-input);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.end-of-day-page .end-of-day-insight {
+  min-width: 0;
+  line-height: 1.65;
+}
+
+.end-of-day-page .habit-compact-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.end-of-day-page .habit-step-choice {
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.end-of-day-page .habit-step-choice[aria-pressed="true"] {
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.end-of-day-page .habit-rest-choice {
+  justify-self: start;
+  width: auto;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.end-of-day-page .primary-button,
+.five-minute-page .primary-button,
+.tasks-list-section .primary-button,
+.weekly-schedule .primary-button,
+.records-page .primary-button {
+  border-radius: 8px;
+}
+
+.end-of-day-page .storage-message,
+.end-of-day-page .end-of-day-error,
+.five-minute-page .five-minute-message,
+.tasks-list-section .storage-message,
+.weekly-schedule .storage-message,
+.records-page .end-of-day-error {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-danger);
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+  color: var(--color-danger);
+}
+
+.five-minute-page {
+  gap: 16px;
+}
+
+.five-minute-heading {
+  gap: 4px;
+  padding-bottom: 14px;
+}
+
+.five-minute-page > .five-minute-setup,
+.five-minute-page > .five-minute-session {
+  padding: 18px 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.five-minute-page > .five-minute-session {
+  padding: 20px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface-subtle);
+}
+
+.five-minute-page .five-minute-methods {
+  gap: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.five-minute-page .five-minute-method {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.five-minute-page .five-minute-method.selected {
+  border-bottom-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.five-minute-page .five-minute-tasks {
+  gap: 0;
+}
+
+.five-minute-page .five-minute-task {
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.five-minute-page .five-minute-task.selected {
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.five-minute-page .five-minute-content {
+  color: var(--color-text);
+}
+
+.five-minute-page .five-minute-clock {
+  margin: 6px 0;
+  color: var(--color-text);
+  font-size: clamp(44px, 13vw, 56px);
+  font-weight: 600;
+}
+
+.five-minute-page .five-minute-stop-confirm {
+  border-top-color: var(--color-border);
+}
+
+.tasks-list-section,
+.course-timetable {
+  min-width: 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.tasks-list-section .card-title,
+.course-timetable .card-title {
+  font-size: 20px;
+}
+
+.tasks-list-section .badge,
+.course-timetable .badge,
+.weekly-schedule .badge {
+  border-radius: 6px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.tasks-list-section .task-list {
+  gap: 0;
+  margin: 12px 0;
+}
+
+.tasks-list-section .task-list-item {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tasks-list-section .task-list-item:hover,
+.tasks-list-section .task-list-item:active,
+.records-page .record-list-item:hover,
+.records-page .record-list-item:active {
+  background: var(--color-surface-subtle);
+}
+
+.tasks-list-section .task-list-item h3 {
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.tasks-list-section .task-list-item p,
+.tasks-list-section .task-meta {
+  color: var(--color-text-muted);
+}
+
+.tasks-list-section .task-detail,
+.tasks-list-section .task-editor {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface-subtle);
+}
+
+.tasks-list-section .task-detail h3 {
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+}
+
+.tasks-list-section .task-detail-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tasks-list-section .task-detail-row,
+.tasks-list-section .task-detail-step {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tasks-list-section .task-detail-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.tasks-list-section .task-detail-row span {
+  color: var(--color-text-muted);
+}
+
+.tasks-list-section .task-detail-row strong {
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.tasks-list-section .task-first-step {
+  border-color: var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.tasks-list-section .completed-task-item {
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.tasks-list-section .restore-task-button,
+.tasks-list-section .secondary-button,
+.weekly-schedule .secondary-button {
+  min-height: 44px;
+  border-color: var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.tasks-list-section > .secondary-button {
+  background: var(--color-accent-soft);
+}
+
+.tasks-list-section .complete-task-button {
+  border-color: var(--color-border);
+  border-radius: 8px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.tasks-list-section .delete-task-button {
+  border-color: var(--color-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-danger);
+}
+
+.course-timetable-scroll {
+  border-color: var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+}
+
+.course-timetable-grid,
+.course-timetable-cell {
+  background: var(--color-surface);
+}
+
+.course-timetable-corner,
+.course-timetable-weekday,
+.course-timetable-period {
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.course-timetable-period span {
+  color: var(--color-text-muted);
+}
+
+.course-timetable-empty-button {
+  border-radius: 5px;
+  background: var(--color-surface-subtle);
+}
+
+.course-timetable-course {
+  box-shadow: none;
+}
+
+.course-timetable-unplaced {
+  border-color: var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+}
+
+.weekly-schedule {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.weekly-schedule-intro .card-title {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.weekly-schedule .weekday-picker {
+  gap: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.weekly-schedule .weekday-button {
+  min-height: 44px;
+  padding-inline: 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.weekly-schedule .weekday-button.active {
+  border-bottom-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.weekly-schedule .weekly-add-button {
+  border-color: var(--color-border);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.weekly-schedule .weekly-editor {
+  border-color: var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface-subtle);
+}
+
+.weekly-schedule .weekly-calendar {
+  border-color: var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.weekly-schedule .weekly-time-labels {
+  border-right-color: var(--color-border);
+  background: var(--color-surface-subtle);
+}
+
+.weekly-schedule .weekly-time-label {
+  color: var(--color-text-muted);
+}
+
+.weekly-schedule .weekly-time-grid {
+  background: var(--color-surface);
+}
+
+.weekly-schedule .weekly-time-line {
+  border-top-color: var(--color-border);
+}
+
+.weekly-schedule .weekly-schedule-block {
+  box-shadow: none;
+}
+
+.weekly-loose-plan-panel > .loose-plan-collapsed-bar,
+.weekly-loose-plan-panel > .loose-plan-panel-heading,
+.weekly-loose-plan-panel > .loose-plan-panel-content {
+  border-color: var(--color-border);
+  background: var(--color-surface-subtle);
+  color: var(--color-text);
+}
+
+.weekly-loose-plan-panel .loose-plan-collapsed-title,
+.weekly-loose-plan-panel .loose-plan-collapsed-date,
+.weekly-loose-plan-panel .loose-plan-collapsed-summary-item {
+  color: var(--color-text-muted);
+}
+
+.records-page {
+  gap: 0;
+}
+
+.records-heading {
+  gap: 4px;
+  padding: 0 0 18px;
+}
+
+.records-page > .records-section,
+.records-page > .record-summary,
+.records-page > .record-list,
+.records-page > .record-detail-actions {
+  min-width: 0;
+  margin: 0;
+  padding: 18px 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.records-page .record-summary-periods {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.records-page .record-summary-period {
+  min-height: 44px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--color-text-muted);
+}
+
+.records-page .record-summary-period.selected {
+  border-bottom-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.records-page .record-summary-card {
+  gap: 12px;
+  padding: 12px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.records-page .record-summary-metrics {
+  gap: 12px;
+}
+
+.records-page .record-summary-metrics dd {
+  color: var(--color-text);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.records-page .record-summary-metrics > div:first-child dd {
+  font-size: 28px;
+  font-weight: 650;
+}
+
+.records-page .record-summary-note,
+.records-page .record-summary-metrics dt,
+.records-page .record-plan-summary {
+  color: var(--color-text-muted);
+}
+
+.records-page .record-summary-breakdown,
+.records-page .record-summary-plans {
+  border-top-color: var(--color-border);
+}
+
+.records-page .record-summary-subtitle,
+.records-page .record-summary-legend-item,
+.records-page .record-summary-plan-result {
+  color: var(--color-text);
+}
+
+.records-page .record-summary-donut-center {
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+.records-page .record-summary-donut-total,
+.records-page .record-summary-legend-value {
+  color: var(--color-text);
+}
+
+.records-page .record-list {
+  gap: 0;
+}
+
+.records-page .record-list-item {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.records-page .record-list-date {
+  color: var(--color-text);
+}
+
+.records-page .record-list-preview,
+.records-page .record-saved-period,
+.records-page .record-saved-status,
+.records-page .record-time-values dt {
+  color: var(--color-text-muted);
+}
+
+.records-page .record-missing-day {
+  border-bottom-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.records-page .record-time-values dd,
+.records-page .record-insight {
+  color: var(--color-text);
+}
+
+.records-page .record-delete-button {
+  border-color: var(--color-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-danger);
+}
+
+.records-page .record-list-item:focus-visible,
+.records-page .record-summary-period:focus-visible,
+.weekly-schedule .weekday-button:focus-visible,
+.five-minute-page .five-minute-method:focus-visible,
+.five-minute-page .five-minute-task:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Quiet Precision Phase 3: 操作の手掛かりと静かな補助面をそろえる。 */
+.today-editorial-header .today-date {
+  font-size: clamp(30px, 9vw, 40px);
+}
+
+.today-editorial-header .app-name {
+  color: var(--color-accent);
+  font-weight: 650;
+}
+
+.today-tab-panel > .today-entry-card {
+  margin-block: 4px 8px;
+  padding: 16px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface-subtle);
+}
+
+.today-tab-panel .today-entry-card .entry-editor {
+  background: var(--color-surface);
+}
+
+.today-tab-panel .habit-entry-row,
+.tasks-list-section .task-list-item,
+.records-page .record-list-item,
+.records-page .record-missing-day {
+  min-width: 0;
+  border-radius: 6px;
+  transition: background-color 120ms ease;
+}
+
+.today-tab-panel .habit-entry-row:hover,
+.today-tab-panel .habit-entry-row:active,
+.tasks-list-section .task-list-item:focus-visible,
+.records-page .record-missing-day:hover,
+.records-page .record-missing-day:active {
+  background: var(--color-accent-soft);
+}
+
+.today-tab-panel .habit-entry-row:focus-visible,
+.records-page .record-missing-day:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.habits-page > .habit-day-item > .secondary-button:hover,
+.habit-day-content .habit-compact-item > .secondary-button:hover {
+  background: var(--color-accent-soft);
+}
+
+.habits-page .habit-step-choice[aria-pressed="true"],
+.end-of-day-page .habit-step-choice[aria-pressed="true"] {
+  border-left-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.habits-page .habit-readonly-item,
+.records-page .record-saved-plan {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.habits-page > .quiet-empty,
+.records-page > .quiet-empty {
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.quiet-empty {
+  min-width: 0;
+  margin: 4px 0 12px;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.today-tab-panel .habit-entry-row span:first-child,
+.habits-page .habit-item h3,
+.habits-page .habit-step-choice,
+.five-minute-page .five-minute-content,
+.tasks-list-section .task-list-item h3,
+.course-timetable .course-timetable-detail,
+.weekly-schedule .weekly-schedule-block strong,
+.records-page .record-insight,
+.data-backup .supporting-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.habits-page .habit-day-count strong {
+  font-size: 28px;
+}
+
+.five-minute-page .five-minute-clock {
+  font-size: clamp(42px, 12vw, 52px);
+}
+
+.settings-page .timetable-period-settings {
+  padding: 12px 8px;
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+}
+
+.settings-page .timetable-period-setting + .timetable-period-setting {
+  border-top: 0;
+}
+
+.settings-page .data-backup-action:not(.data-backup-restore) {
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+}
+
+.end-of-day-page > .end-of-day-insight-section {
+  margin-block: 8px;
+  padding: 16px 14px;
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+}
+
+.records-page .record-summary-card:not(.record-summary-card-empty) {
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+}
+
+.records-page .record-summary-card-empty {
+  padding-bottom: 0;
+}
+
+.app .storage-message[role="alert"],
+.app .weekly-editor-error,
+.app .end-of-day-error,
+.app .five-minute-message,
+.app .five-minute-entry-message[role="alert"] {
+  min-width: 0;
+  margin-block: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-danger);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-danger) 6%, var(--color-surface));
+  color: var(--color-danger);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.app :is(.habits-page, .end-of-day-page, .records-page, .timetable-settings, .five-minute-page) > .supporting-text[role="status"],
+.app .end-of-day-save > .supporting-text[role="status"],
+.app .five-minute-entry-message[role="status"] {
+  min-width: 0;
+  margin-block: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  overflow-wrap: anywhere;
+}
+
+.app .end-of-day-date-notice,
+.settings-page .data-storage-notice {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-warning) 7%, var(--color-surface));
+  color: var(--color-warning);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.app .primary-button:hover {
+  background: var(--color-accent);
+  filter: brightness(.93);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .today-tab-panel .habit-entry-row,
+  .tasks-list-section .task-list-item,
+  .records-page .record-list-item,
+  .records-page .record-missing-day {
+    transition: none;
+  }
+}
+
+/* Quiet Precision: 授業表示の旧来の緑を既存の青灰色へそろえる。 */
+.course-timetable .course-timetable-course {
+  border-color: #a8c0c9;
+  background: #e2edf1;
+  color: #243f50;
+}
+
+.course-timetable .course-timetable-classroom {
+  color: #385865;
+}
+
+.course-timetable .course-timetable-course:hover,
+.course-timetable .course-timetable-course:active,
+.course-timetable .course-timetable-course[aria-expanded="true"] {
+  border-color: #7fa3af;
+  background: #d7e6eb;
+}
+
+.course-timetable .course-timetable-course:focus-visible {
+  outline-color: var(--focus-ring-color);
+}
+
+.course-timetable .course-timetable-detail {
+  border-color: var(--color-border);
+  background: var(--color-surface-subtle);
+  color: var(--color-text);
+}
+
+.course-timetable .course-timetable-detail-heading h3,
+.course-timetable .course-timetable-detail-setting {
+  color: var(--color-text);
+}
+
+.course-timetable .course-timetable-detail-label {
+  color: var(--color-text-muted);
+}
+
+.course-timetable .course-timetable-detail .detail-close-button,
+.course-timetable .course-timetable-detail-actions .secondary-button {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.settings-page .timetable-period-values {
+  grid-template-columns: 98px 16px 98px;
+}
+
+.settings-page .timetable-period-time-field {
+  width: 98px;
+}
+
+/* 今日と一日の終わりで共通の、1行の習慣記録操作。 */
+.habit-quick-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  height: 44px;
+  min-width: 0;
+}
+
+.habit-quick-name-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.habit-quick-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.habit-quick-rest {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.habit-quick-choices {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.habit-quick-choice {
+  min-width: 0;
+  height: 44px;
+  padding: 0 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.habit-quick-choice[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.habit-quick-choice:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.habit-quick-name-button:focus-visible,
+.habit-quick-choice:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: -2px;
+}
+
+.habit-quick-name-button:hover,
+.habit-quick-name-button:active,
+.habit-quick-choice:not(:disabled):hover {
+  background: var(--color-accent-soft);
+}
+
+.habit-day-content .habit-quick-row {
+  border-bottom: 1px solid var(--color-border);
 }

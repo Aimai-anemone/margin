@@ -1,3 +1,4 @@
+import { MarginButton } from './ui/MarginControls'
 import {
   forwardRef,
   useImperativeHandle,
@@ -7,6 +8,7 @@ import {
 import { type Course } from './CourseStorage'
 import { formatTaskDeadline, isValidTaskDeadline, loadTaskState, sortTasks, writeTasks, type Task } from './TaskStorage'
 import { requireStoredData, storageFailureMessage } from './StorageSafety'
+import { createId } from './IdGeneration'
 
 type TaskDraft = Omit<Task, 'id' | 'completed'>
 
@@ -43,6 +45,7 @@ const [isEditingSelectedTask, setIsEditingSelectedTask] =
 const [isShowingCompletedTasks, setIsShowingCompletedTasks] =
   useState(false)
   const taskFormRef = useRef<HTMLDivElement>(null)
+  const taskDetailRef = useRef<HTMLDivElement>(null)
   const taskTitleRef = useRef<HTMLInputElement>(null)
   const initialTaskDraftRef = useRef<TaskDraft>(emptyTask)
 
@@ -59,10 +62,10 @@ const sortedTasks = sortTasks(activeTasks)
   const selectedTask =
    tasks.find((task) => task.id === selectedTaskId) ?? null
 
-  function canReplaceTaskDraft() {
+  function canReplaceTaskDraft(message = '入力中の課題の変更を破棄して、新しい課題フォームを開きますか？') {
     return !(isAddingTask || isEditingSelectedTask) ||
       JSON.stringify(taskDraft) === JSON.stringify(initialTaskDraftRef.current) ||
-      window.confirm('入力中の課題の変更を破棄して、新しい課題フォームを開きますか？')
+      window.confirm(message)
   }
 
   function startAddingTask(course?: Course) {
@@ -145,8 +148,16 @@ function addTask() {
     return
   }
 
+  let id: string
+  try {
+    id = createId()
+  } catch (error) {
+    setTaskError(storageFailureMessage(error))
+    return
+  }
+
   const newTask: Task = {
-    id: crypto.randomUUID(),
+    id,
     title: cleanedTitle,
     deadline: taskDraft.deadline,
     format: taskDraft.format,
@@ -283,7 +294,7 @@ function deleteSelectedTask() {
 }
 
   return (
-    <section className="card">
+    <section className="card tasks-list-section">
       <div className="card-heading">
         <div>
           <p className="section-label">次の課題</p>
@@ -311,7 +322,18 @@ function deleteSelectedTask() {
           className="task-list-item"
           type="button"
           key={task.id}
-          onClick={() => setSelectedTaskId(task.id)}
+          aria-expanded={selectedTaskId === task.id}
+          onClick={() => {
+            if (isEditingSelectedTask && selectedTaskId !== task.id) {
+              if (!canReplaceTaskDraft('入力中の変更を破棄して、別の課題を開きますか？')) return
+              setIsEditingSelectedTask(false)
+            }
+            setSelectedTaskId(task.id)
+            requestAnimationFrame(() => {
+              taskDetailRef.current?.focus({ preventScroll: true })
+              taskDetailRef.current?.scrollIntoView({ block: 'nearest' })
+            })
+          }}
         >
           <h3>{task.title}</h3>
           <p>{deadlineText}</p>
@@ -321,7 +343,7 @@ function deleteSelectedTask() {
   </div>
 )}
       {selectedTask && (
-  <div className="task-detail">
+  <div className="task-detail" ref={taskDetailRef} tabIndex={-1}>
     <div className="task-detail-header">
       <div>
         <p className="section-label">
@@ -369,13 +391,13 @@ function deleteSelectedTask() {
     </div>
    {!isEditingSelectedTask && (
   <div className="task-detail-actions">
-    <button
-      className="secondary-button"
+    <MarginButton
+      tone="secondary"
       type="button"
       onClick={startEditingSelectedTask}
     >
       編集する
-    </button>
+    </MarginButton>
 
     <button
       className="complete-task-button"
@@ -504,22 +526,22 @@ function deleteSelectedTask() {
     </div>
 
     <div className="editor-actions">
-      <button
-        className="primary-button"
+      <MarginButton
+        tone="primary"
         type="button"
         onClick={saveEditedTask}
         disabled={taskDraft.title.trim() === ''}
       >
         変更を保存する
-      </button>
+      </MarginButton>
 
-      <button
-        className="cancel-button"
+      <MarginButton
+        tone="ghost"
         type="button"
         onClick={cancelEditingSelectedTask}
       >
         やめる
-      </button>
+      </MarginButton>
     </div>
   </div>
 )}
@@ -527,19 +549,19 @@ function deleteSelectedTask() {
       {!isAddingTask && (
         <>
           {taskState.status !== 'error' && activeTasks.length === 0 && (
-            <p className="supporting-text">
+            <p className="supporting-text quiet-empty">
               最初の課題を追加します。
             </p>
           )}
 
-          <button
-            className="secondary-button"
+          <MarginButton
+            tone="secondary"
             type="button"
             onClick={() => startAddingTask()}
             disabled={taskState.status === 'error'}
           >
             新しい課題を追加
-          </button>
+          </MarginButton>
         </>
       )}
 
@@ -675,17 +697,17 @@ function deleteSelectedTask() {
 </div>
 
           <div className="editor-actions">
-  <button
-    className="primary-button"
+  <MarginButton
+    tone="primary"
     type="button"
     onClick={addTask}
     disabled={taskDraft.title.trim() === ''}
   >
     保存する
-  </button>
+  </MarginButton>
 
-  <button
-    className="cancel-button"
+  <MarginButton
+    tone="ghost"
     type="button"
     onClick={() => {
       setTaskDraft(emptyTask)
@@ -694,7 +716,7 @@ function deleteSelectedTask() {
     }}
   >
     やめる
-  </button>
+  </MarginButton>
 </div>
         </div>
       )}

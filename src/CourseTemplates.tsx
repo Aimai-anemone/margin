@@ -1,3 +1,4 @@
+import { MarginButton } from './ui/MarginControls'
 import {
   forwardRef,
   useImperativeHandle,
@@ -7,6 +8,7 @@ import {
 import { isCoursePeriod, isCourseWeekday, type Course } from './CourseStorage'
 import { getAcademicYear, getYearOptions, isAcademicYear, isTerm, terms, type Term } from './TimetableStorage'
 import { storageFailureMessage } from './StorageSafety'
+import { createId } from './IdGeneration'
 
 type CourseDraft = Omit<Course, 'id'>
 export type CoursePlacement = Pick<Course, 'weekday' | 'period' | 'academicYear' | 'term'>
@@ -189,8 +191,15 @@ function startEditingCourse(course: Course) {
 
     if (!saveCourses(updatedCourses)) return
   } else {
+    let id: string
+    try {
+      id = createId()
+    } catch (error) {
+      setCourseError(storageFailureMessage(error))
+      return
+    }
     const newCourse: Course = {
-      id: crypto.randomUUID(),
+      id,
       name: cleanedName,
       classroom: courseDraft.classroom.trim(),
       teacher: courseDraft.teacher.trim(),
@@ -282,13 +291,13 @@ function deleteCourse(course: Course) {
               </div>
 
               <span>{course.defaultFormat}</span>
-              <button
-  className="secondary-button"
+              <MarginButton
+  tone="secondary"
   type="button"
   onClick={() => startEditingCourse(course)}
 >
   編集する
-</button>
+</MarginButton>
 <button
   className="delete-task-button"
   type="button"
@@ -310,8 +319,8 @@ function deleteCourse(course: Course) {
             </p>
           )}
 
-          <button
-            className="secondary-button"
+          <MarginButton
+            tone="secondary"
             type="button"
             onClick={() => startAddingCourse({
               weekday: emptyCourse.weekday,
@@ -322,7 +331,7 @@ function deleteCourse(course: Course) {
 
           >
             授業を追加
-          </button>
+          </MarginButton>
         </>
       )}
         </>
@@ -511,22 +520,22 @@ function deleteCourse(course: Course) {
           {courseError && <p className="weekly-editor-error" role="alert">{courseError}</p>}
 
           <div className="editor-actions">
-            <button
-              className="primary-button"
+            <MarginButton
+              tone="primary"
               type="button"
               onClick={saveCourse}
               disabled={courseDraft.name.trim() === ''}
             >
               保存する
-            </button>
+            </MarginButton>
 
-            <button
-              className="cancel-button"
+            <MarginButton
+              tone="ghost"
               type="button"
               onClick={cancelAddingCourse}
             >
               やめる
-            </button>
+            </MarginButton>
           </div>
           {editingCourseId !== null && (
             <button className="delete-task-button" type="button" onClick={() => {

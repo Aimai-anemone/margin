@@ -33,7 +33,18 @@ jobs:
         run: npm ci
 
       - name: Build
+        env:
+          MARGIN_FIREBASE_PROJECT_ID: ${{ secrets.MARGIN_FIREBASE_PROJECT_ID }}
+          MARGIN_FIREBASE_API_KEY: ${{ secrets.MARGIN_FIREBASE_API_KEY }}
+          MARGIN_FIREBASE_APP_ID: ${{ secrets.MARGIN_FIREBASE_APP_ID }}
+          MARGIN_FIREBASE_OWNER_HASH: ${{ secrets.MARGIN_FIREBASE_OWNER_HASH }}
+          MARGIN_SYNC_ORIGIN: ${{ vars.MARGIN_SYNC_ORIGIN }}
         run: npm run build
+
+      - name: Check sync build
+        env:
+          MARGIN_SYNC_ORIGIN: ${{ vars.MARGIN_SYNC_ORIGIN }}
+        run: node dev/check-sync-build.mjs
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

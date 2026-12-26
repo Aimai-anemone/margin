@@ -1,3 +1,4 @@
+import { MarginButton } from './ui/MarginControls'
 import { useState } from 'react'
 import { loadTasks, sortTasks } from './TaskStorage'
 import { type FiveMinuteController } from './useFiveMinuteStart'
@@ -59,7 +60,7 @@ function FiveMinuteStart({ controller, onBack }: Props) {
       {controller.error && (
         <div className="card five-minute-message" role="alert">
           <p>{controller.error}</p>
-          <button className="cancel-button" type="button" onClick={() => { void controller.refresh() }}>もう一度確認する</button>
+          <MarginButton tone="ghost" type="button" onClick={() => { void controller.refresh() }}>もう一度確認する</MarginButton>
         </div>
       )}
       {controller.notice && <p className="supporting-text" role="status">{controller.notice}</p>}
@@ -72,8 +73,8 @@ function FiveMinuteStart({ controller, onBack }: Props) {
               <p className="supporting-text">始められたことを、そのまま次につなげられます。</p>
               <p className="five-minute-content">{timer.content}</p>
               <p className="five-minute-clock" role="timer" aria-label="残り時間 0分0秒">0:00</p>
-              <button className="primary-button" type="button" disabled={isSaving || !!controller.error} onClick={finish}>そのまま続ける</button>
-              <button className="secondary-button" type="button" disabled={isSaving || !!controller.error} onClick={finish}>ここまでにする</button>
+              <MarginButton tone="primary" type="button" disabled={isSaving || !!controller.error} onClick={finish}>そのまま続ける</MarginButton>
+              <MarginButton tone="secondary" type="button" disabled={isSaving || !!controller.error} onClick={finish}>ここまでにする</MarginButton>
             </>
           ) : (
             <>
@@ -84,11 +85,11 @@ function FiveMinuteStart({ controller, onBack }: Props) {
               {confirmingStop ? (
                 <div className="five-minute-stop-confirm" role="group" aria-labelledby="five-minute-stop-label">
                   <p id="five-minute-stop-label">今回の5分を終了しますか？</p>
-                  <button className="secondary-button" type="button" disabled={isSaving || !!controller.error} onClick={stop}>終了する</button>
-                  <button className="cancel-button" type="button" onClick={() => setConfirmingStop(false)}>続ける</button>
+                  <MarginButton tone="secondary" type="button" disabled={isSaving || !!controller.error} onClick={stop}>終了する</MarginButton>
+                  <MarginButton tone="ghost" type="button" onClick={() => setConfirmingStop(false)}>続ける</MarginButton>
                 </div>
               ) : (
-                <button className="cancel-button" type="button" onClick={() => setConfirmingStop(true)}>今回はやめる</button>
+                <MarginButton tone="ghost" type="button" onClick={() => setConfirmingStop(true)}>今回はやめる</MarginButton>
               )}
             </>
           )}
@@ -132,8 +133,8 @@ function FiveMinuteStart({ controller, onBack }: Props) {
             <p className="section-label">今回、始めること</p>
             <p className="five-minute-content">{content || '内容を選択または入力してください。'}</p>
           </div>
-          <button className="primary-button" type="button" onClick={start}
-            disabled={!content || isSaving || !!controller.error} aria-describedby="five-minute-start-help">5分を始める</button>
+          <MarginButton tone="primary" type="button" onClick={start}
+            disabled={!content || isSaving || !!controller.error} aria-describedby="five-minute-start-help">5分を始める</MarginButton>
           <p className="supporting-text" id="five-minute-start-help">{content
             ? '完了を目指さず、まず5分だけ始めます。' : '内容が決まると、5分を始められます。'}</p>
         </section>

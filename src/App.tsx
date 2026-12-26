@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
+import { MarginButton, MarginTheme, MarginTextInput } from './ui/MarginControls'
+import { useEffect, useEffectEvent, useState } from 'react'
 import TasksPage from './TasksPage'
 import WeeklySchedule from './WeeklySchedule'
 import LoosePlanPanel from './LoosePlans'
 import SettingsPage from './SettingsPage'
+import type { SyncPanel } from './AccountSettings'
 import EndOfDay from './EndOfDay'
 import RecordsPage from './RecordsPage'
 import FiveMinuteStart from './FiveMinuteStart'
@@ -10,6 +12,8 @@ import { useFiveMinuteStart } from './useFiveMinuteStart'
 import { useHabits } from './useHabits'
 import HabitsPage from './HabitsPage'
 import TodayHabitsCard from './TodayHabitsCard'
+import TodayHeader from './TodayHeader'
+import { useLocalToday } from './useLocalToday'
 import { loadEntryState, saveEntryValue } from './EntryStorage'
 import { requireStoredData, storageFailureMessage } from './StorageSafety'
 import { deleteDailyRecord, loadDailyRecords, saveDailyRecord, type DailyRecordInput } from './DailyRecordStorage'
@@ -21,10 +25,27 @@ import {
   type LoosePlan,
 } from './LoosePlanStorage'
 import './App.css'
+import './ui/MarginPolish.css'
+import './ui/Responsive.css'
 
-type ActiveTab = 'today' | 'tasks' | 'weekly' | 'records' | 'settings'
+const tabs = [
+  { id: 'today', label: '今日', symbol: '●', icon: 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0' },
+  { id: 'tasks', label: '課題', symbol: '□', icon: 'M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 2h6v5H9zM8 14l3 3 5-6' },
+  { id: 'weekly', label: '週間', symbol: '△', icon: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M8 3v4m8-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1' },
+  { id: 'records', label: '記録', symbol: '◇', icon: 'M5 3h14v18H5zM9 3v18m3-13h4m-4 4h4' },
+  { id: 'settings', label: '設定', symbol: '○', icon: 'M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0m6 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0' },
+] as const
 
-function App() {
+type ActiveTab = typeof tabs[number]['id']
+
+function App({ syncPanel, listenForSync }: {
+  syncPanel?: SyncPanel
+  listenForSync?: (receive: (fields: string[]) => void) => () => void
+}) {
+  const [syncing, setSyncing] = useState(false)
+  const [tasksVersion, setTasksVersion] = useState(0)
+  const [weekVersion, setWeekVersion] = useState(0)
+  const [settingsVersion, setSettingsVersion] = useState(0)
   const [entryState, setEntryState] = useState(loadEntryState)
   const entry = entryState.data
   const [entryError, setEntryError] = useState('')
@@ -32,6 +53,7 @@ function App() {
   const [entryDraft, setEntryDraft] = useState('')
   const [isEditingEntry, setIsEditingEntry] = useState(false)
   const [activeTab, setActiveTab] = useState<ActiveTab>('today')
+  const [recordToOpen, setRecordToOpen] = useState<string | null>(null)
   const [endOfDayDate, setEndOfDayDate] = useState<string | null>(null)
   const [isShowingFiveMinute, setIsShowingFiveMinute] = useState(false)
   const [isShowingHabits, setIsShowingHabits] = useState(false)
@@ -67,7 +89,7 @@ function App() {
   const [loosePlanState, setLoosePlanState] = useState(loadLoosePlanState)
   const loosePlans = loosePlanState.data
 
-  const todayDate = getLocalDate()
+  const todayDate = useLocalToday()
   const tomorrowDate = getLocalDate(1)
   const todaysRecord = dailyRecordState.records.find((record) => record.date === todayDate)
   const fiveMinuteCount = fiveMinute.state.counts.find((item) => item.date === fiveMinute.today)?.count ?? 0
@@ -76,7 +98,19 @@ function App() {
     month: 'long',
     day: 'numeric',
     weekday: 'long',
-  }).format(new Date())
+  }).format(new Date(`${todayDate}T12:00:00`))
+
+  useEffect(() => {
+    const refresh = () => setDailyRecordState(loadDailyRecords())
+    window.addEventListener('focus', refresh)
+    window.addEventListener('pageshow', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      window.removeEventListener('focus', refresh)
+      window.removeEventListener('pageshow', refresh)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [])
 
   function startEditingEntry() {
     if (entryState.status === 'error') return
@@ -157,11 +191,13 @@ function App() {
   }
 
   function selectTab(tab: ActiveTab) {
+    setRecordToOpen(null)
     setIsShowingHabits(false)
     setEndOfDayDate(null)
     setIsShowingFiveMinute(false)
-    if (tab === 'records') reloadRecords()
+    if (tab === 'records' || tab === 'today') reloadRecords()
     setActiveTab(tab)
+    window.scrollTo({ top: 0 })
   }
 
   function reloadRecords() {
@@ -169,6 +205,26 @@ function App() {
     setDailyRecordState(latest)
     return latest
   }
+
+  function refreshSyncedData() {
+    const settings = loadTimetableSettingsState()
+    setEntryState(loadEntryState())
+    setLoosePlanState(loadLoosePlanState())
+    setTimetableState(settings)
+    reloadRecords()
+    habits.refresh()
+    void fiveMinute.refresh()
+    if (JSON.stringify(settings.data) !== JSON.stringify(timetableSettings)) {
+      setSettingsVersion(version => version + 1)
+    }
+  }
+
+  const receiveSync = useEffectEvent((fields: string[]) => {
+    refreshSyncedData()
+    if (fields.includes('tasks') || fields.includes('courses')) setTasksVersion(v => v + 1)
+    if (fields.includes('weeklySchedules')) setWeekVersion(v => v + 1)
+  })
+  useEffect(() => listenForSync?.(fields => receiveSync(fields)), [listenForSync])
 
   function saveRecord(record: DailyRecordInput, operation: 'create' | 'update') {
     const records = saveDailyRecord(record, operation)
@@ -215,12 +271,43 @@ function App() {
   const isTodayDedicated = activeTab === 'today' && (isShowingHabits || isShowingFiveMinute || endOfDayDate !== null)
 
   return (
-    <div className="app">
+    <MarginTheme><div className="app workspace">
+      <nav className="bottom-navigation" inert={syncing} aria-label="画面の切り替え">
+        <p className="nav-brand">
+          <img src={`${import.meta.env.BASE_URL}pwa-window-192x192.png`} alt="" />
+          Margin
+        </p>
+        {tabs.map(({ id, label, symbol, icon }) => (
+          <button
+            key={id}
+            id={`${id}-tab`}
+            className={`nav-item ${activeTab === id ? 'active' : ''}`}
+            type="button"
+            aria-pressed={activeTab === id}
+            aria-controls={`${id}-panel`}
+            onClick={() => selectTab(id)}
+          >
+            <span className="nav-symbol" aria-hidden="true">{symbol}</span>
+            <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d={icon} />
+            </svg>
+            {label}
+          </button>
+        ))}
+      </nav>
       {!isTodayDedicated && <header className={`app-header${activeTab === 'today' ? ' today-app-header' : ''}`}>
-        <div>
+        {activeTab === 'today' ? <TodayHeader date={todayDate}
+          records={dailyRecordState.records} loadError={dailyRecordState.error}
+          onOpenRecord={(date) => {
+            reloadRecords()
+            setRecordToOpen(date)
+            setActiveTab('records')
+            window.scrollTo({ top: 0 })
+          }} /> : <div>
           <p className="app-name">Margin</p>
           <p className="today-date">{today}</p>
-        </div>
+        </div>}
       </header>}
 
       <main className={`main-content${isTodayDedicated ? ' main-content-dedicated' : ''}`}>
@@ -257,50 +344,44 @@ function App() {
           {(entryState.error || entryError) && <p className="storage-message" role="alert">{entryState.error || entryError}</p>}
 
           {isEditingEntry ? (
-            <div className="entry-editor">
-              <label className="input-label" htmlFor="entry-input">
-                最初に何をしますか？
-              </label>
-
-              <input
+            <form className="entry-editor" onSubmit={(event) => {
+              event.preventDefault()
+              saveEntry()
+            }}>
+              <MarginTextInput
                 id="entry-input"
-                className="entry-input"
-                type="text"
+                label="最初に何をしますか？"
+                size="lg"
                 value={entryDraft}
-                onChange={(event) => setEntryDraft(event.target.value)}
+                onChange={setEntryDraft}
                 placeholder="例：英語課題のPDFを開く"
-                autoFocus
+                hasAutoFocus
               />
 
               <div className="editor-actions">
-                <button
-                  className="primary-button"
-                  type="button"
-                  onClick={saveEntry}
+                <MarginButton
+                  tone="primary"
+                  type="submit"
                   disabled={entryDraft.trim() === ''}
                 >
                   保存する
-                </button>
+                </MarginButton>
 
-                <button
-                  className="cancel-button"
+                <MarginButton
+                  tone="ghost"
                   type="button"
                   onClick={cancelEditingEntry}
                 >
                   やめる
-                </button>
+                </MarginButton>
               </div>
 
               {entry && (
-  <button
-    className="delete-button"
-    type="button"
-    onClick={deleteEntry}
-  >
-    入口を削除する
-  </button>
-)}
-            </div>
+                <button className="delete-button" type="button" onClick={deleteEntry}>
+                  入口を削除する
+                </button>
+              )}
+            </form>
           ) : (
             <>
               <h1 className="card-title">
@@ -313,14 +394,15 @@ function App() {
                   : '次に迷わないよう、最初の一歩だけを決めます。'}
               </p>
 
-              <button
-                className="primary-button"
+              <MarginButton
+                tone="primary"
+                className="today-entry-open"
                 type="button"
                 onClick={startEditingEntry}
                 disabled={entryState.status === 'error'}
               >
                 {entry ? '入口を変更する' : '入口を決める'}
-              </button>
+              </MarginButton>
             </>
           )}
           </section>
@@ -336,7 +418,7 @@ function App() {
             onToggleComplete={toggleLoosePlanComplete}
           />
 
-          <TodayHabitsCard habits={habits.data.habits} records={habits.data.records} today={habits.today} error={habits.error} onOpen={(id) => {
+          <TodayHabitsCard controller={habits} onOpen={(id) => {
             habits.refresh()
             setHabitToOpen(id ?? null)
             setIsShowingHabits(true)
@@ -360,14 +442,14 @@ function App() {
             手をつけにくいことを、5分だけ始めます。
           </p>
 
-          {fiveMinuteCount > 0 && <p className="supporting-text">今日、{fiveMinuteCount}回取り組みました</p>}
+          <p className="today-five-minute-count" aria-label={`今日、${fiveMinuteCount}回取り組みました`}>{fiveMinuteCount}<span>回</span></p>
           {fiveMinute.error && <p className="five-minute-entry-message" role="alert">{fiveMinute.error}</p>}
           {fiveMinute.notice && <p className="five-minute-entry-message" role="status">{fiveMinute.notice}</p>}
-          <button className="secondary-button" type="button" onClick={openFiveMinute}>
+          <MarginButton tone="secondary" type="button" onClick={openFiveMinute}>
             {fiveMinute.state.activeTimer
               ? fiveMinute.state.activeTimer.counted ? '5分の結果を見る' : '5分へ戻る'
               : '5分だけ始める'}
-          </button>
+          </MarginButton>
           </section>
 
           <section className="card end-of-day-entry">
@@ -378,9 +460,9 @@ function App() {
                 : '今日を静かに振り返り、明日の準備をします。'}
             </p>
             {dailyRecordState.error && <p className="end-of-day-error" role="alert">{dailyRecordState.error}</p>}
-            <button className="secondary-button" type="button" onClick={openEndOfDay}>
+            <MarginButton tone="secondary" type="button" onClick={openEndOfDay}>
               {todaysRecord ? '今日の記録を見直す' : '今日を振り返る'}
-            </button>
+            </MarginButton>
           </section>
           </>
           )}
@@ -394,7 +476,7 @@ function App() {
             role="region"
             aria-labelledby="tasks-tab"
           >
-            <TasksPage settings={timetableSettings} settingsLoadError={timetableState.error} onSettingsChange={updateTimetableSettings} />
+            <TasksPage key={tasksVersion} settings={timetableSettings} settingsLoadError={timetableState.error} onSettingsChange={updateTimetableSettings} />
           </div>
         )}
 
@@ -407,6 +489,7 @@ function App() {
           >
             {timetableState.error && <p className="weekly-editor-error" role="alert">{timetableState.error} 開始時刻は一時的な既定値で表示しています。</p>}
             <WeeklySchedule
+              key={weekVersion}
               startHour={timetableSettings.weeklyStartHour ?? 0}
               loosePlans={loosePlans}
               loosePlansLoadError={loosePlanState.error}
@@ -427,6 +510,7 @@ function App() {
             aria-labelledby="records-tab"
           >
             <RecordsPage
+              initialDate={recordToOpen}
               habits={habits}
               records={dailyRecordState.records}
               loadError={dailyRecordState.error}
@@ -449,78 +533,13 @@ function App() {
             role="region"
             aria-labelledby="settings-tab"
           >
-            <SettingsPage timetableSettings={timetableSettings} loadError={timetableState.error} onSaveTimetableSettings={updateTimetableSettings} />
+            <SettingsPage timetableSettings={timetableSettings} loadError={timetableState.error} onSaveTimetableSettings={updateTimetableSettings}
+              syncPanel={syncPanel} settingsVersion={settingsVersion}
+              refresh={refreshSyncedData} busy={syncing} setBusy={setSyncing} />
           </div>
         )}
       </main>
-
-      <nav
-        className="bottom-navigation"
-        aria-label="画面の切り替え"
-      >
-        <button
-          id="today-tab"
-          className={`nav-item ${activeTab === 'today' ? 'active' : ''}`}
-          type="button"
-          aria-pressed={activeTab === 'today'}
-          aria-controls="today-panel"
-          onClick={() => selectTab('today')}
-        >
-          <span className="nav-symbol">●</span>
-          <span>今日</span>
-        </button>
-
-        <button
-          id="tasks-tab"
-          className={`nav-item ${activeTab === 'tasks' ? 'active' : ''}`}
-          type="button"
-          aria-pressed={activeTab === 'tasks'}
-          aria-controls="tasks-panel"
-          onClick={() => selectTab('tasks')}
-        >
-          <span className="nav-symbol">□</span>
-          <span>課題</span>
-        </button>
-
-        <button
-          id="weekly-tab"
-          className={`nav-item ${activeTab === 'weekly' ? 'active' : ''}`}
-          type="button"
-          aria-pressed={activeTab === 'weekly'}
-          aria-controls="weekly-panel"
-          onClick={() => selectTab('weekly')}
-        >
-          <span className="nav-symbol">△</span>
-          <span>週間</span>
-        </button>
-
-        <button
-          id="records-tab"
-          className={`nav-item ${activeTab === 'records' ? 'active' : ''}`}
-          type="button"
-          aria-pressed={activeTab === 'records'}
-          aria-controls="records-panel"
-          onClick={() => selectTab('records')}
-        >
-          <span className="nav-symbol">◇</span>
-          <span>記録</span>
-        </button>
-
-        <button
-          id="settings-tab"
-          className={`nav-item ${
-            activeTab === 'settings' ? 'active' : ''
-          }`}
-          type="button"
-          aria-pressed={activeTab === 'settings'}
-          aria-controls="settings-panel"
-          onClick={() => selectTab('settings')}
-        >
-          <span className="nav-symbol">○</span>
-          <span>設定</span>
-        </button>
-      </nav>
-    </div>
+    </div></MarginTheme>
   )
 }
 

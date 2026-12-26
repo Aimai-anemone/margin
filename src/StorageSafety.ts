@@ -1,3 +1,5 @@
+import { notifySaved } from './SyncEvents'
+
 export type SafeStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 export type StorageReadResult<T> = {
   status: 'missing' | 'ready' | 'error'
@@ -72,6 +74,7 @@ function writeChecked(key: string, label: string, value: string | null, current:
     const target = storage ?? localStorage
     if (value === null) target.removeItem(key)
     else target.setItem(key, value)
+    if (!storage) notifySaved()
   } catch (error) {
     const quota = typeof error === 'object' && error !== null && 'name' in error &&
       (error.name === 'QuotaExceededError' || error.name === 'NS_ERROR_DOM_QUOTA_REACHED')

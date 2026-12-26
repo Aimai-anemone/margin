@@ -1,5 +1,7 @@
 import { isValidRecordDate } from './DailyRecordStorage'
 import { getLocalDate } from './LoosePlanStorage'
+import { createId } from './IdGeneration'
+import { notifySaved } from './SyncEvents'
 
 export const FIVE_MINUTE_STORAGE_KEY = 'margin-five-minute-starts'
 export const FIVE_MINUTE_DURATION = 5 * 60 * 1000
@@ -31,7 +33,7 @@ export function isFiveMinuteCounts(value: unknown): value is FiveMinuteCount[] {
   }) && new Set(value.map((item) => item.date)).size === value.length
 }
 
-function isTimer(value: unknown): value is FiveMinuteTimer {
+export function isTimer(value: unknown): value is FiveMinuteTimer {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
   const timer = value as Record<string, unknown>
   return typeof timer.id === 'string' && timer.id.trim() !== '' &&
@@ -109,6 +111,7 @@ export function reconcileFiveMinuteStart(now = Date.now()): { state: FiveMinuteS
     }
     // 回数と反映済み印を1回の書き込みで更新し、途中で片方だけ保存されるのを防ぐ。
     writeState(nextState)
+    notifySaved()
     return { state: nextState, notice: '' }
   }
   return { state, notice: '' }
@@ -122,7 +125,7 @@ export function startFiveMinuteStart(content: string, taskId?: string, now = Dat
   const nextState: FiveMinuteState = {
     ...state,
     activeTimer: {
-      id: crypto.randomUUID(), date: getLocalDate(), startedAt: now,
+      id: createId(), date: getLocalDate(), startedAt: now,
       endsAt: now + FIVE_MINUTE_DURATION, content: title,
       ...(taskId ? { taskId } : {}), counted: false,
     },

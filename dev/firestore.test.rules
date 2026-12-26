@@ -1,0 +1,157 @@
+// Emulator only. The dashboard block mirrors its current template with a fictitious owner.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /dashboards/{uid} {
+      function owner() {
+        return request.auth != null
+          && request.auth.uid == uid
+          && uid == 'margin-test-owner';
+      }
+      function validCopy() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['version', 'revision', 'updatedAt', 'payload'])
+          && d.version == 1 && d.revision is int
+          && d.updatedAt == request.time
+          && d.payload is string && d.payload.size() > 0 && d.payload.toUtf8().size() <= 900000;
+      }
+      allow get: if owner();
+      allow create: if owner() && validCopy() && request.resource.data.revision == 1;
+      allow update: if owner() && validCopy()
+        && request.resource.data.revision == resource.data.revision + 1;
+    }
+
+    // Separate emulator-only namespace. Publish either a new checkpoint
+    // (including removal of the old log) or the bounded log, in one commit.
+    match /marginDelta/{uid} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid && uid == 'margin-test-owner';
+      }
+      function validHead() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['version','revision','base','hash','logHash','parts','updatedAt'])
+          && d.version is int && d.version == 2 && d.updatedAt == request.time
+          && d.revision is int && d.revision > 0 && d.revision <= 9007199254740991
+          && d.base is int && d.base > 0 && d.base <= d.revision && d.revision - d.base < 16
+          && d.hash is string && d.hash.matches('[0-9a-f]{64}')
+          && d.parts is list && d.parts.size() >= 3 && d.parts.size() <= 9
+          && d.parts.join(',').matches('base(,base)*,daily(,daily)*,habits(,habits)*');
+      }
+      function partBytes(slot, oldSize) {
+        let path = /databases/$(database)/documents/marginDelta/$(uid)/parts/$(slot);
+        return int(slot) < request.resource.data.parts.size()
+          ? currentBytes(getAfter(path).data)
+          : (int(slot) >= oldSize || !existsAfter(path) ? 0 : 4000001);
+      }
+      function currentBytes(part) {
+        return part.revision == request.resource.data.revision ? part.payload.size() : 4000001;
+      }
+      function checkpoint(oldSize) {
+        let d = request.resource.data;
+        return d.base == d.revision && d.logHash == ''
+          && !existsAfter(/databases/$(database)/documents/marginDelta/$(uid)/changes/current)
+          && partBytes('0', oldSize) + partBytes('1', oldSize) + partBytes('2', oldSize)
+           + partBytes('3', oldSize) + partBytes('4', oldSize) + partBytes('5', oldSize)
+           + partBytes('6', oldSize) + partBytes('7', oldSize) + partBytes('8', oldSize) <= 4000000;
+      }
+      function validChange() {
+        let d = request.resource.data;
+        let log = getAfter(/databases/$(database)/documents/marginDelta/$(uid)/changes/current).data;
+        return d.base == resource.data.base && d.parts == resource.data.parts
+          && d.logHash is string && d.logHash.matches('[0-9a-f]{64}')
+          && d.hash != resource.data.hash && log.revision == d.revision && log.hash == d.logHash;
+      }
+      allow get: if owner();
+      allow create: if owner() && validHead() && request.resource.data.revision == 1 && checkpoint(0);
+      allow update: if owner() && validHead() && request.resource.data.revision == resource.data.revision + 1
+        && (request.resource.data.base == request.resource.data.revision
+          ? checkpoint(resource.data.parts.size()) : validChange());
+
+      function nextHead() {
+        return getAfter(/databases/$(database)/documents/marginDelta/$(uid)).data;
+      }
+      match /parts/{slot} {
+        function validPart() {
+          let h = nextHead();
+          let d = request.resource.data;
+          return h.updatedAt == request.time && h.base == h.revision && int(slot) < h.parts.size()
+            && d.keys().hasOnly(['revision','section','payload'])
+            && d.revision is int && d.revision == h.revision && d.section == h.parts[int(slot)]
+            && d.section in ['base','daily','habits']
+            && d.payload is bytes && d.payload.size() > 0 && d.payload.size() <= 600000;
+        }
+        allow get: if owner() && slot.matches('[0-8]');
+        allow create, update: if owner() && slot.matches('[0-8]') && validPart();
+        allow delete: if owner() && slot.matches('[0-8]') && nextHead().updatedAt == request.time
+          && nextHead().base == nextHead().revision && int(slot) >= nextHead().parts.size();
+      }
+      match /changes/current {
+        function validLog() {
+          let h = nextHead();
+          let d = request.resource.data;
+          return h.updatedAt == request.time && h.base < h.revision
+            && d.keys().hasOnly(['revision','hash','payload'])
+            && d.revision is int && d.revision == h.revision && d.hash == h.logHash
+            && d.payload is bytes && d.payload.size() > 0 && d.payload.size() <= 64000;
+        }
+        allow get: if owner();
+        allow create, update: if owner() && validLog();
+        allow delete: if owner() && nextHead().updatedAt == request.time && nextHead().base == nextHead().revision;
+      }
+    }
+
+    match /margin/{uid} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid && uid == 'margin-test-owner';
+      }
+      // Count only parts in this commit. An outdated or surplus part alone
+      // exceeds the limit and rejects the entire write.
+      function partBytes(slot, previousSize) {
+        let path = /databases/$(database)/documents/margin/$(uid)/parts/$(slot);
+        let d = request.resource.data;
+        return int(slot) < d.parts.size()
+          ? currentBytes(getAfter(path).data, d.revision)
+          : (int(slot) >= previousSize || !existsAfter(path) ? 0 : 4000001);
+      }
+      function currentBytes(part, revision) {
+        return part.revision == revision ? part.payload.size() : 4000001;
+      }
+      function validHead(previousSize) {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['version', 'revision', 'updatedAt', 'parts'])
+          && d.version is int && d.version == 1 && d.updatedAt == request.time
+          && d.revision is int && d.revision > 0 && d.revision <= 9007199254740991
+          && d.parts is list && d.parts.size() >= 3 && d.parts.size() <= 9
+          && d.parts.join(',').matches('base(,base)*,daily(,daily)*,habits(,habits)*')
+          && partBytes('0', previousSize) + partBytes('1', previousSize) + partBytes('2', previousSize)
+           + partBytes('3', previousSize) + partBytes('4', previousSize) + partBytes('5', previousSize)
+           + partBytes('6', previousSize) + partBytes('7', previousSize) + partBytes('8', previousSize) <= 4000000;
+      }
+      allow get: if owner();
+      allow create: if owner() && request.resource.data.revision == 1 && validHead(0);
+      allow update: if owner() && request.resource.data.revision == resource.data.revision + 1
+        && validHead(resource.data.parts.size());
+
+      match /parts/{slot} {
+        function head() {
+          return getAfter(/databases/$(database)/documents/margin/$(uid)).data;
+        }
+        function validPart() {
+          let h = head();
+          let d = request.resource.data;
+          return h.updatedAt == request.time && int(slot) < h.parts.size()
+            && d.keys().hasOnly(['revision', 'section', 'payload'])
+            && d.revision is int && d.revision == h.revision
+            && d.section in ['base', 'daily', 'habits'] && d.section == h.parts[int(slot)]
+            && d.payload is bytes && d.payload.size() > 0 && d.payload.size() <= 600000;
+        }
+        allow get: if owner() && slot.matches('[0-8]');
+        allow create: if owner() && slot.matches('[0-8]') && validPart();
+        allow update: if owner() && slot.matches('[0-8]') && validPart()
+          && request.resource.data.revision == resource.data.revision + 1;
+        allow delete: if owner() && slot.matches('[0-8]') && head().updatedAt == request.time
+          && int(slot) >= head().parts.size() && resource.data.revision < head().revision;
+      }
+    }
+  }
+}

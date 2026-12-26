@@ -1,6 +1,8 @@
 import { restoreBackupValues } from './BackupRestore'
+import { notifySaved } from './SyncEvents'
 import { isValidRecordDate } from './DailyRecordStorage'
 import { getLocalDate } from './LoosePlanStorage'
+import { createId } from './IdGeneration'
 import {
   readStoredJson, requireStoredData, saveStoredJson, StorageSafetyError, type SafeStorage,
 } from './StorageSafety'
@@ -11,7 +13,7 @@ export const MAX_HABITS = 100
 export const MAX_HABIT_RECORDS = 10000
 export const habitWeekdays = ['日', '月', '火', '水', '木', '金', '土'] as const
 export const habitSteps = [
-  { value: 1, label: '小さく', help: '忙しい日でもできる、最初の一歩' },
+  { value: 1, label: 'ちいさく', help: '忙しい日でもできる、最初の一歩' },
   { value: 2, label: 'いつもの', help: '普段取り組みたい内容' },
   { value: 3, label: 'しっかり', help: '余裕がある日に取り組む内容' },
 ] as const
@@ -172,7 +174,7 @@ export function saveHabit(draft: HabitDraft, id?: string, storage?: SafeStorage)
   if (!existing && current.habits.length >= MAX_HABITS) invalid('習慣は100件まで保存できます。新しい習慣を保存する前に、非表示の習慣を整理してください。')
   const now = new Date().toISOString()
   const next: Habit = {
-    id: existing?.id ?? crypto.randomUUID(), name: draft.name.trim(),
+    id: existing?.id ?? createId(), name: draft.name.trim(),
     steps: { 1: draft.steps[1].trim(), 2: draft.steps[2].trim(), 3: draft.steps[3].trim() },
     frequency: draft.frequency,
     weekdays: draft.frequency === 'daily' ? [] : [...draft.weekdays].sort((a, b) => a - b),
@@ -216,6 +218,7 @@ export function deleteHiddenHabit(id: string, storage?: SafeStorage): HabitData 
     throw new StorageSafetyError(quota ? 'quota' : 'write',
       `習慣を完全削除できませんでした。元のデータは維持されています。${quota ? '保存容量が不足している可能性があります。' : ''}ブラウザーの保存設定を確認し、もう一度お試しください。`)
   }
+  if (!storage) notifySaved()
   return { habits, records }
 }
 
@@ -264,7 +267,7 @@ export function saveHabitRecord(habitId: string, date: string, result: HabitResu
   if (!existing && !isHabitDue(habit, date)) invalid('この日は新しく記録する対象ではありません。保存済みの実績は残しています。')
   const now = new Date().toISOString()
   const record: HabitRecord = {
-    id: existing?.id ?? crypto.randomUUID(), habitId, date, result,
+    id: existing?.id ?? createId(), habitId, date, result,
     habitName: habit.name, selectedContent: result === 'rest' ? null : habit.steps[result],
     createdAt: existing?.createdAt ?? now, updatedAt: now,
   }
