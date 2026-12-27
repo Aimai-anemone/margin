@@ -1,0 +1,587 @@
+.records-page,
+.records-section,
+.record-list,
+.record-missing-days {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-3);
+}
+
+.records-page .supporting-text {
+  margin: 0;
+}
+
+.records-heading {
+  display: grid;
+  min-width: 0;
+  justify-items: start;
+  gap: var(--space-1);
+  padding: 0 0 18px;
+}
+
+.records-heading-list {
+  gap: var(--space-1);
+}
+
+.records-heading-list .supporting-text {
+  line-height: 1.55;
+}
+
+.records-heading .cancel-button {
+  min-height: var(--control-height-compact);
+  padding: 8px 0;
+}
+
+.record-missing-days {
+  gap: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.record-missing-day {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height-compact);
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-text-control);
+  font-size: var(--font-size-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.record-missing-day span:first-child {
+  font-weight: 650;
+}
+
+.record-missing-day span:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.record-missing-day span:last-child {
+  color: var(--color-accent-text);
+  font-size: 18px;
+}
+
+.record-missing-day:hover,
+.record-missing-day:active {
+  background-color: var(--color-surface-subtle);
+}
+
+.record-missing-day:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.record-list-item {
+  display: grid;
+  min-width: 0;
+  width: 100%;
+  gap: 6px;
+  padding: var(--space-4);
+  color: #30362e;
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+}
+
+.record-list-item:hover {
+  background-color: #f8faf6;
+}
+
+.record-list-date {
+  color: #343832;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.record-plan-summary {
+  color: #697068;
+}
+
+.record-time-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+
+.record-list-preview {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: #697068;
+}
+
+.record-saved-plan {
+  display: grid;
+  grid-template-columns: 1.5em minmax(0, 1fr);
+  gap: 10px;
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}
+
+.record-saved-period,
+.record-saved-status {
+  color: #697068;
+}
+
+.record-saved-title,
+.record-saved-status,
+.record-saved-memo,
+.record-insight {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.record-saved-title.completed {
+  color: #858a81;
+  text-decoration: line-through;
+}
+
+.record-saved-memo,
+.record-plan-memo {
+  color: #697068;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.record-plan-memo {
+  grid-column: 3;
+}
+
+.record-time-values {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  margin: 0 0 4px;
+  font-size: var(--font-size-body);
+}
+
+.record-time-values dt {
+  color: #697068;
+}
+
+.record-time-values dd {
+  margin: 0;
+}
+
+.record-insight {
+  white-space: pre-wrap;
+  font-size: var(--font-size-body);
+  line-height: 1.8;
+}
+
+.record-detail-actions {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.record-delete-button {
+  min-height: var(--control-height-compact);
+  padding: 8px 12px;
+  border: 1px solid #dedbd4;
+  border-radius: var(--radius-medium);
+  background-color: transparent;
+  color: var(--color-danger);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+}
+
+.record-list-item:focus-visible,
+.record-delete-button:focus-visible,
+.records-heading .cancel-button:focus-visible {
+  outline: 2px solid #3d5744;
+  outline-offset: 2px;
+}
+
+.record-summary {
+  --record-intended-color: #8f9f88;
+  --record-unintended-color: #c4ae86;
+  display: grid;
+  min-width: 0;
+  gap: var(--space-2);
+}
+
+.record-summary-periods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid #dfe3dc;
+  border-radius: 14px;
+  background-color: var(--color-segment-surface);
+}
+
+.record-summary-period {
+  min-width: 0;
+  min-height: var(--control-height-compact);
+  padding: 8px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-segment);
+  background-color: transparent;
+  color: #62675f;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.record-summary-period.selected {
+  border-color: var(--color-segment-border);
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  font-weight: 650;
+}
+
+.record-summary-period:focus-visible {
+  outline: 2px solid #3d5744;
+  outline-offset: 1px;
+}
+
+.record-summary-card {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+  padding: var(--space-4);
+}
+
+.record-summary-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.record-summary-note {
+  margin: 0;
+  color: #697068;
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.record-summary .supporting-text {
+  font-size: 13px;
+}
+
+.record-summary-empty {
+  line-height: 1.6;
+}
+
+.record-summary-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.record-summary-metrics dt {
+  color: #697068;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.record-summary-metrics dd {
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+  color: #343832;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.record-summary-breakdown,
+.record-summary-plans {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  padding-top: var(--space-3);
+  border-top: 1px solid #e5e7e0;
+}
+
+.record-summary-subtitle {
+  margin: 0;
+  color: #4f574a;
+  font-size: var(--font-size-body);
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.record-summary-chart {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 4px 0 0;
+}
+
+.record-summary-donut {
+  position: relative;
+  width: 116px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--record-intended-color) var(--record-intended-share), var(--record-unintended-color) 0);
+}
+
+.record-summary-donut-center {
+  position: absolute;
+  inset: 16%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 50%;
+  background-color: #fcfcfa;
+  color: #697068;
+  font-size: var(--font-size-caption);
+  text-align: center;
+}
+
+.record-summary-donut-total {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #343832;
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+
+.record-summary-donut-total.long {
+  font-size: 13px;
+}
+
+.record-summary-legend {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-3);
+}
+
+.record-summary-legend-item {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2px 6px;
+  min-width: 0;
+  color: #4f574a;
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.record-summary-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.record-summary-swatch.intended {
+  background-color: var(--record-intended-color);
+}
+
+.record-summary-swatch.unintended {
+  background-color: var(--record-unintended-color);
+}
+
+.record-summary-legend-value {
+  grid-column: 2;
+  color: #343832;
+}
+
+.record-summary-zero {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.record-summary-zero > p,
+.record-summary-plan-result {
+  margin: 0;
+}
+
+.record-summary-plan-result {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: #4f574a;
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}
+
+@media (max-width: 360px) {
+  .record-summary-chart {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .record-summary-legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+}
+
+.records-page {
+  gap: 0;
+}
+
+.records-page > .records-section,
+.records-page > .record-summary,
+.records-page > .record-list,
+.records-page > .record-detail-actions {
+  min-width: 0;
+  margin: 0;
+  padding: 18px 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.records-page .record-summary-periods {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.records-page .record-summary-period {
+  min-height: var(--control-height-compact);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--color-text-muted);
+}
+
+.records-page .record-summary-period.selected {
+  border-bottom-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.records-page .record-summary-card {
+  gap: var(--space-3);
+  padding: 12px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.records-page .record-summary-metrics {
+  gap: var(--space-3);
+}
+
+.records-page .record-summary-metrics dd {
+  color: var(--color-text);
+  font-size: var(--font-size-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.records-page .record-summary-metrics > div:first-child dd {
+  font-size: 28px;
+  font-weight: 650;
+}
+
+.records-page .record-summary-note,
+.records-page .record-summary-metrics dt,
+.records-page .record-plan-summary {
+  color: var(--color-text-muted);
+}
+
+.records-page .record-summary-breakdown,
+.records-page .record-summary-plans {
+  border-top-color: var(--color-border);
+}
+
+.records-page .record-summary-subtitle,
+.records-page .record-summary-legend-item,
+.records-page .record-summary-plan-result {
+  color: var(--color-text);
+}
+
+.records-page .record-summary-donut-center {
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+.records-page .record-summary-donut-total,
+.records-page .record-summary-legend-value {
+  color: var(--color-text);
+}
+
+.records-page .record-list {
+  gap: 0;
+}
+
+.records-page .record-list-item {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.records-page .record-list-date {
+  color: var(--color-text);
+}
+
+.records-page .record-list-preview,
+.records-page .record-saved-period,
+.records-page .record-saved-status,
+.records-page .record-time-values dt {
+  color: var(--color-text-muted);
+}
+
+.records-page .record-missing-day {
+  border-bottom-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.records-page .record-time-values dd,
+.records-page .record-insight {
+  color: var(--color-text);
+}
+
+.records-page .record-delete-button {
+  border-color: var(--color-border);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-danger);
+}
+
+.records-page .record-list-item:focus-visible,
+.records-page .record-summary-period:focus-visible,
+.weekly-schedule .weekday-button:focus-visible,
+.five-minute-page .five-minute-method:focus-visible,
+.five-minute-page .five-minute-task:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.records-page .record-summary-card:not(.record-summary-card-empty) {
+  padding: 14px;
+  border-radius: var(--radius-small);
+  background: var(--color-surface-subtle);
+}
+
+.records-page .record-summary-card-empty {
+  padding-bottom: 0;
+}

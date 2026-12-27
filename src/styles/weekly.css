@@ -1,0 +1,372 @@
+.weekly-schedule {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.weekly-schedule-intro {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.weekly-schedule-intro > .supporting-text {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.weekday-picker {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.weekday-button {
+  min-height: var(--control-height-compact);
+  padding: 6px 2px;
+  border: 1px solid #d9ddd6;
+  border-radius: 11px;
+  background-color: #ffffff;
+  color: #60645c;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.weekday-button.active {
+  border-color: #526456;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+}
+
+.weekly-schedule .weekly-add-button {
+  margin-top: -2px;
+  min-height: var(--control-height-compact);
+  padding-block: var(--space-2);
+  border-color: var(--color-border);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.weekly-editor {
+  display: grid;
+  gap: 14px;
+  padding: var(--space-4);
+  border: 1px solid #d8dcd5;
+  border-radius: 14px;
+  background-color: #f8faf6;
+}
+
+.schedule-time-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.schedule-color-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: 6px var(--space-2);
+}
+
+.schedule-color-label {
+  flex: 0 0 auto;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.schedule-color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.schedule-color-swatch {
+  display: grid;
+  flex: none;
+  width: var(--control-height-compact);
+  height: var(--control-height-compact);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  color: #334535;
+  font-size: 17px;
+  font-weight: var(--font-weight-bold);
+  place-items: center;
+  cursor: pointer;
+}
+
+.schedule-color-swatch.selected {
+  box-shadow:
+    0 0 0 2px #fcfcfa,
+    0 0 0 4px currentColor;
+}
+
+.schedule-color-swatch:focus-visible {
+  outline: 3px solid #40473e;
+  outline-offset: 3px;
+}
+
+.schedule-color-swatch-green {
+  border-color: #91a98f;
+  background-color: #dfeada;
+  color: #466048;
+}
+
+.schedule-color-swatch-red {
+  border-color: #c99a93;
+  background-color: #f1dfdc;
+  color: #784841;
+}
+
+.schedule-color-swatch-blue {
+  border-color: #93adb9;
+  background-color: #dde9ef;
+  color: #3f5f6c;
+}
+
+.schedule-color-swatch-amber {
+  border-color: #c8aa72;
+  background-color: #f1e6ce;
+  color: #705733;
+}
+
+.schedule-color-swatch-purple {
+  border-color: #ad99ba;
+  background-color: #e9e0ee;
+  color: #5c4b69;
+}
+
+.schedule-color-selected {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #747970;
+  font-size: var(--font-size-caption);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.schedule-memo-input {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.weekly-delete-button {
+  width: 100%;
+}
+
+.weekly-calendar {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dfe3dc;
+  border-radius: 14px;
+  background-color: #fcfcfa;
+}
+
+.weekly-time-labels {
+  position: relative;
+  height: 1772px;
+  border-right: 1px solid #e2e5df;
+  background-color: #f7f8f5;
+}
+
+.weekly-time-label {
+  position: absolute;
+  right: 7px;
+  transform: translateY(-50%);
+  color: #81857d;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.weekly-time-label:first-child {
+  transform: translateY(0);
+}
+
+.weekly-time-grid {
+  position: relative;
+  height: 1772px;
+  background-color: #fcfcfa;
+}
+
+.weekly-time-line {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 1px solid #eef0eb;
+}
+
+.weekly-schedule-block {
+  --schedule-block-background: #eaf1e7;
+  --schedule-block-border: #bfcbbc;
+  --schedule-block-accent: #6f8e70;
+  --schedule-block-text: #334535;
+  --schedule-block-muted-text: #526456;
+  --schedule-block-hover-background: #e2ecde;
+  --schedule-block-hover-border: #9bab97;
+  position: absolute;
+  z-index: 1;
+  left: 4px;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  min-height: 44px;
+  width: calc(100% - 8px);
+  padding: 9px 10px;
+  overflow: hidden;
+  border: 1px solid var(--schedule-block-border);
+  border-radius: 10px;
+  background-color: var(--schedule-block-background);
+  color: var(--schedule-block-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.weekly-schedule-block-green {
+  --schedule-block-background: #eaf1e7;
+  --schedule-block-border: #bfcbbc;
+  --schedule-block-accent: #6f8e70;
+  --schedule-block-text: #334535;
+  --schedule-block-muted-text: #526456;
+  --schedule-block-hover-background: #e2ecde;
+  --schedule-block-hover-border: #9bab97;
+}
+
+.weekly-schedule-block-red {
+  --schedule-block-background: #f3e4e1;
+  --schedule-block-border: #d5aaa3;
+  --schedule-block-accent: #a8665e;
+  --schedule-block-text: #673d38;
+  --schedule-block-muted-text: #80544d;
+  --schedule-block-hover-background: #eed8d4;
+  --schedule-block-hover-border: #bd8179;
+}
+
+.weekly-schedule-block-blue {
+  --schedule-block-background: #e2edf1;
+  --schedule-block-border: #a8c0c9;
+  --schedule-block-accent: #648a98;
+  --schedule-block-text: #385865;
+  --schedule-block-muted-text: #54737e;
+  --schedule-block-hover-background: #d7e6eb;
+  --schedule-block-hover-border: #7fa3af;
+}
+
+.weekly-schedule-block-amber {
+  --schedule-block-background: #f4ead7;
+  --schedule-block-border: #d2b985;
+  --schedule-block-accent: #9d7b45;
+  --schedule-block-text: #66502f;
+  --schedule-block-muted-text: #80673e;
+  --schedule-block-hover-background: #eee0c6;
+  --schedule-block-hover-border: #b9975e;
+}
+
+.weekly-schedule-block-purple {
+  --schedule-block-background: #ece4f0;
+  --schedule-block-border: #bcaac6;
+  --schedule-block-accent: #816491;
+  --schedule-block-text: #574463;
+  --schedule-block-muted-text: #6f597c;
+  --schedule-block-hover-background: #e4d8e9;
+  --schedule-block-hover-border: #9c82aa;
+}
+
+.weekly-schedule-block strong,
+.weekly-schedule-block span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weekly-schedule-block strong {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.weekly-schedule-block span {
+  color: var(--schedule-block-muted-text);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.weekly-schedule-block:hover {
+  border-color: var(--schedule-block-hover-border);
+  background-color: var(--schedule-block-hover-background);
+}
+
+.weekly-schedule-block:focus-visible {
+  outline: 3px solid var(--schedule-block-accent);
+  outline-offset: 1px;
+}
+
+.weekly-schedule-intro .card-title {
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+}
+
+.weekly-schedule .weekday-picker {
+  gap: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.weekly-schedule .weekday-button {
+  min-height: var(--control-height-compact);
+  padding-inline: 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.weekly-schedule .weekday-button.active {
+  border-bottom-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.weekly-schedule .weekly-editor {
+  border-color: var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface-subtle);
+}
+
+.weekly-schedule .weekly-calendar {
+  border-color: var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+}
+
+.weekly-schedule .weekly-time-labels {
+  border-right-color: var(--color-border);
+  background: var(--color-surface-subtle);
+}
+
+.weekly-schedule .weekly-time-label {
+  color: var(--color-text-muted);
+}
+
+.weekly-schedule .weekly-time-grid {
+  background: var(--color-surface);
+}
+
+.weekly-schedule .weekly-time-line {
+  border-top-color: var(--color-border);
+}
+
+.weekly-schedule .weekly-schedule-block {
+  box-shadow: none;
+}

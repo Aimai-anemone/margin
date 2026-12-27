@@ -1,0 +1,155 @@
+.storage-message {
+  margin: 10px 0;
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  overflow-wrap: anywhere;
+}
+
+.weekly-editor-error {
+  margin: 0;
+  color: var(--color-error-text);
+  font-size: var(--font-size-support);
+  line-height: 1.5;
+}
+
+.end-of-day-page .storage-message,
+.end-of-day-page .end-of-day-error,
+.five-minute-page .five-minute-message,
+.tasks-list-section .storage-message,
+.weekly-schedule .storage-message,
+.records-page .end-of-day-error {
+  padding: 10px var(--space-3);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-danger);
+  border-radius: var(--radius-small);
+  background: var(--color-surface-subtle);
+  color: var(--color-error-text);
+}
+
+.tasks-list-section .task-list-item:hover,
+.tasks-list-section .task-list-item:active,
+.records-page .record-list-item:hover,
+.records-page .record-list-item:active {
+  background: var(--color-surface-subtle);
+}
+
+.today-tab-panel .habit-entry-row,
+.tasks-list-section .task-list-item,
+.records-page .record-list-item,
+.records-page .record-missing-day {
+  min-width: 0;
+  border-radius: 6px;
+  transition: background-color var(--duration-feedback) ease;
+}
+
+.today-tab-panel .habit-entry-row:hover,
+.today-tab-panel .habit-entry-row:active,
+.tasks-list-section .task-list-item:focus-visible,
+.records-page .record-missing-day:hover,
+.records-page .record-missing-day:active {
+  background: var(--color-accent-soft);
+}
+
+.today-tab-panel .habit-entry-row:focus-visible,
+.records-page .record-missing-day:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.habits-page .habit-readonly-item,
+.records-page .record-saved-plan {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.habits-page > .quiet-empty,
+.records-page > .quiet-empty {
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.quiet-empty {
+  min-width: 0;
+  margin: 4px 0 12px;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.today-tab-panel .habit-entry-row span:first-child,
+.habits-page .habit-item h3,
+.habits-page .habit-step-choice,
+.five-minute-page .five-minute-content,
+.tasks-list-section .task-list-item h3,
+.course-timetable .course-timetable-detail,
+.weekly-schedule .weekly-schedule-block strong,
+.records-page .record-insight,
+.data-backup .supporting-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.app .storage-message[role="alert"],
+.app .weekly-editor-error,
+.app .end-of-day-error,
+.app .five-minute-message,
+.app .five-minute-entry-message[role="alert"] {
+  min-width: 0;
+  margin-block: 10px;
+  padding: 10px var(--space-3);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-danger);
+  border-radius: var(--radius-small);
+  background: var(--color-error-surface);
+  color: var(--color-error-text);
+  line-height: var(--line-height-message);
+  overflow-wrap: anywhere;
+}
+
+.app :is(.habits-page, .end-of-day-page, .records-page, .timetable-settings, .five-minute-page) > .supporting-text[role="status"],
+.app .end-of-day-save > .supporting-text[role="status"],
+.app .five-minute-entry-message[role="status"] {
+  min-width: 0;
+  margin-block: 10px;
+  padding: var(--space-2) 10px;
+  border-radius: var(--radius-small);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  overflow-wrap: anywhere;
+}
+
+.app .end-of-day-date-notice,
+.settings-page .data-storage-notice {
+  min-width: 0;
+  padding: 10px var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-notice-surface);
+  color: var(--color-notice-text);
+  line-height: var(--line-height-message);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-button:active,
+  .secondary-button:active,
+  .text-button:active,
+  .nav-item:active,
+  .cancel-button:active,
+  .delete-button:active,
+  .delete-task-button:active,
+  .complete-task-button:active,
+  .restore-task-button:active {
+    transform: none;
+  }
+
+  .today-tab-panel .habit-entry-row,
+  .tasks-list-section .task-list-item,
+  .records-page .record-list-item,
+  .records-page .record-missing-day {
+    transition: none;
+  }
+}

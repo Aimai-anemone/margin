@@ -1,37 +1,39 @@
 :root {
-  /* Quiet Precision の色を、既存の役割名で参照する。 */
+  /* 起動時・テーマ外・@scope 非対応環境の予備色。通常画面の色は ui/margin-theme.ts で管理。 */
   --color-page: #f5f6f7;
   --color-outer: #e9edf0;
   --color-surface: #ffffff;
   --color-surface-subtle: #eef1f3;
-  --color-control: #ffffff;
-  --color-on-accent: #ffffff;
+  --color-control: var(--color-surface);
+  --color-on-accent: var(--color-surface);
   --color-text: #121a23;
   --color-text-muted: #626a73;
-  --color-text-control: #121a23;
-  --color-text-cancel: #626a73;
-  --color-disabled-surface: #eef1f3;
-  --color-disabled-text: #626a73;
+  --color-text-control: var(--color-text);
+  --color-text-cancel: var(--color-text-muted);
+  --color-disabled-surface: var(--color-surface-subtle);
+  --color-disabled-text: var(--color-text-muted);
   --color-border: #d7dce1;
-  --color-border-control: #d7dce1;
+  --color-border-control: var(--color-border);
   --color-border-input: #bfc7cf;
   --color-accent: #176b78;
   --color-accent-soft: #e5f0f2;
-  --color-accent-text: #176b78;
-  --color-selected-surface: #e5f0f2;
-  --color-selected-border: #176b78;
-  --color-segment-surface: #eef1f3;
-  --color-segment-border: #bfc7cf;
-  --color-input-focus: #176b78;
+  --color-accent-text: var(--color-accent);
+  --color-selected-surface: var(--color-accent-soft);
+  --color-selected-border: var(--color-accent);
+  --color-segment-surface: var(--color-surface-subtle);
+  --color-segment-border: var(--color-border-input);
+  --color-input-focus: var(--color-accent);
   --color-warning: #7c6030;
-  --color-danger: #9a3f3f;
+  --focus-ring-color: var(--color-accent);
 
+  /* 共通の寸法。時間割や週間の時刻座標はこの尺度に含めない。 */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
+  --space-7: 3rem;
   --space-card: 20px;
 
   --radius-small: 8px;
@@ -42,18 +44,25 @@
   --radius-segment: 10px;
 
   --font-size-caption: 12px;
+  --font-size-support: 0.8125rem;
   --font-size-body: 14px;
-  --font-size-label: 14px;
+  --font-size-label: var(--font-size-body);
   --font-size-title: 20px;
   --font-size-heading: 27px;
   --font-size-input: 16px;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-action: 650;
+  --font-weight-bold: 700;
+  --line-height-compact: 1.5;
+  --line-height-message: 1.6;
   --line-height-body: 1.7;
 
+  /* 操作領域の下限と標準高。入力欄は外枠に適用する。 */
+  --control-height-compact: 44px;
   --control-height: 48px;
   --control-height-input: 50px;
-  --control-height-compact: 44px;
   --border-width: 1px;
-  --focus-ring-color: #176b78;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
@@ -73,6 +82,17 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* テーマを継承した位置で色を解決する。黄色は注意文の背景だけに使用。 */
+.app {
+  --color-danger: #9a3f3f;
+  --color-notice-text: var(--color-text);
+  --color-notice-surface: color-mix(in srgb, var(--color-warning) 7%, var(--color-surface));
+  --color-error-text: var(--color-danger);
+  --color-error-surface: color-mix(in srgb, var(--color-danger) 6%, var(--color-surface));
+  --duration-feedback: 120ms;
+  --duration-navigation: var(--duration-fast, 140ms);
 }
 
 * {

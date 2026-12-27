@@ -317,11 +317,11 @@
     --color-input-focus: #355a66;
     --color-disabled-surface: #eff1eb;
     --color-disabled-text: #6c787a;
-    --space-card: 16px;
-    --radius-card: 12px;
-    --radius-control: 10px;
-    --radius-segment: 8px;
     --focus-ring-color: #355a66;
+    --space-card: var(--space-4);
+    --radius-card: var(--radius-medium);
+    --radius-control: 10px;
+    --radius-segment: var(--radius-small);
     --margin-content-width: 760px;
     --margin-reading-width: 600px;
     --margin-scenery-width: 390px;

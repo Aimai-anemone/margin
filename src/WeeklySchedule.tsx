@@ -1,4 +1,5 @@
-import { MarginButton } from './ui/MarginControls'
+import { DeleteButton, EditorActions, StorageError } from './ui/MarginControls'
+import { MarginField } from './ui/MarginField'
 import { useLayoutEffect, useRef, useState } from 'react'
 import LoosePlanPanel from './LoosePlans'
 import { type LoosePlan } from './LoosePlanStorage'
@@ -378,7 +379,7 @@ function WeeklySchedule({
         ＋ 予定を追加
       </button>
 
-      {(scheduleState.error || scheduleError) && <p className="storage-message" role="alert">{scheduleState.error || scheduleError}</p>}
+      <StorageError message={scheduleState.error || scheduleError} />
       {isShowingEditor && (
         <div className="weekly-editor">
           <p className="section-label">
@@ -388,75 +389,49 @@ function WeeklySchedule({
           </p>
 
           <div className="form-field">
-            <label className="input-label" htmlFor="schedule-title">
-              予定名
-            </label>
-            <input
+            <MarginField
               id="schedule-title"
-              className="entry-input"
+              label="予定名"
               type="text"
               value={scheduleDraft.title}
-              onChange={(event) =>
-                updateScheduleDraft('title', event.target.value)
-              }
+              onValueChange={value => updateScheduleDraft('title', value)}
               placeholder="例：英語の授業"
               autoFocus
             />
           </div>
 
           <div className="form-field">
-            <label className="input-label" htmlFor="schedule-weekday">
-              曜日
-            </label>
-            <select
+            <MarginField
+              as="select"
               id="schedule-weekday"
-              className="entry-input"
+              label="曜日"
               value={scheduleDraft.weekday}
-              onChange={(event) =>
-                updateScheduleDraft('weekday', event.target.value)
-              }
+              onValueChange={value => updateScheduleDraft('weekday', value)}
             >
-              {weekdays.map((weekday) => (
-                <option key={weekday} value={weekday}>
-                  {weekday}
-                </option>
-              ))}
-            </select>
+              {weekdays.map(weekday => <option key={weekday} value={weekday}>{weekday}</option>)}
+            </MarginField>
           </div>
 
           <div className="schedule-time-fields">
             <div className="form-field">
-              <label className="input-label" htmlFor="schedule-start">
-                開始時刻
-              </label>
-              <input
+              <MarginField
                 id="schedule-start"
-                className="entry-input"
+                label="開始時刻"
                 type="time"
                 step="900"
                 value={scheduleDraft.startTime}
-                onChange={(event) =>
-                  updateScheduleDraft(
-                    'startTime',
-                    event.target.value,
-                  )
-                }
+                onValueChange={value => updateScheduleDraft('startTime', value)}
               />
             </div>
 
             <div className="form-field">
-              <label className="input-label" htmlFor="schedule-end">
-                終了時刻
-              </label>
-              <input
+              <MarginField
                 id="schedule-end"
-                className="entry-input"
+                label="終了時刻"
                 type="time"
                 step="900"
                 value={scheduleDraft.endTime}
-                onChange={(event) =>
-                  updateScheduleDraft('endTime', event.target.value)
-                }
+                onValueChange={value => updateScheduleDraft('endTime', value)}
               />
             </div>
           </div>
@@ -511,46 +486,24 @@ function WeeklySchedule({
           </div>
 
           <div className="form-field">
-            <label className="input-label" htmlFor="schedule-memo">
-              メモ（任意）
-            </label>
-            <textarea
+            <MarginField
+              as="textarea"
               id="schedule-memo"
-              className="entry-input schedule-memo-input"
+              label="メモ（任意）"
+              className="schedule-memo-input"
               value={scheduleDraft.memo}
-              onChange={(event) =>
-                updateScheduleDraft('memo', event.target.value)
-              }
+              onValueChange={value => updateScheduleDraft('memo', value)}
               placeholder="例：教室と持ち物を確認する"
               rows={4}
             />
           </div>
 
-          <div className="editor-actions">
-            <MarginButton
-              tone="primary"
-              type="button"
-              onClick={saveSchedule}
-            >
-              保存する
-            </MarginButton>
-            <MarginButton
-              tone="ghost"
-              type="button"
-              onClick={cancelEditingSchedule}
-            >
-              やめる
-            </MarginButton>
-          </div>
+          <EditorActions onSave={saveSchedule} onCancel={cancelEditingSchedule} />
 
           {editingScheduleId !== null && (
-            <button
-              className="delete-task-button weekly-delete-button"
-              type="button"
-              onClick={deleteSchedule}
-            >
+            <DeleteButton className="weekly-delete-button" onClick={deleteSchedule}>
               予定を削除する
-            </button>
+            </DeleteButton>
           )}
         </div>
       )}
