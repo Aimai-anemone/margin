@@ -33,7 +33,7 @@
   }
 
   .app.workspace {
-    --gutter: clamp(var(--space-5), 3vw, 3rem);
+    --gutter: clamp(var(--space-5), 3vw, var(--space-7));
     --column-gap: clamp(var(--space-5), 3.5vw, 3.5rem);
     --page-limit: 74rem;
     max-width: none;
@@ -65,7 +65,7 @@
     gap: var(--space-2);
     margin: 0 var(--space-5) 0 0;
     font-size: 1.375rem;
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     letter-spacing: -.035em;
   }
 
@@ -78,7 +78,7 @@
     flex-direction: row;
     gap: var(--space-2);
     font-size: var(--margin-action-size);
-    transition: color 140ms ease, background-color 140ms ease;
+    transition: color var(--duration-navigation) ease, background-color var(--duration-navigation) ease;
   }
 
   .workspace .nav-icon {
@@ -149,7 +149,6 @@
   }
 
   .workspace .task-detail { scroll-margin-block: var(--space-4); }
-  .workspace .data-storage-notice { color: var(--color-text); }
   .workspace .task-list-item { padding-inline: var(--space-2); }
   .workspace .task-list-item h3 { font-size: 1rem; }
   .workspace .course-timetable-grid {
@@ -287,7 +286,6 @@
   }
 
   .workspace .weekly-time-label { font-size: var(--font-size-caption); }
-  .workspace .schedule-color-swatch { width: var(--control-height-compact); height: var(--control-height-compact); }
 
   .workspace .weekly-loose-plan-panel > .loose-plan-collapsed-bar {
     position: static;

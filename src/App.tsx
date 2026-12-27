@@ -1,4 +1,4 @@
-import { MarginButton, MarginTheme, MarginTextInput } from './ui/MarginControls'
+import { EditorActions, MarginButton, MarginTheme, MarginTextInput, StorageError } from './ui/MarginControls'
 import { useEffect, useEffectEvent, useState } from 'react'
 import TasksPage from './TasksPage'
 import WeeklySchedule from './WeeklySchedule'
@@ -341,7 +341,7 @@ function App({ syncPanel, listenForSync }: {
           <>
           <section className={`card primary-card today-entry-card${!entry && !isEditingEntry ? ' today-entry-card-empty' : ''}`}>
           <p className="section-label">今日の入口</p>
-          {(entryState.error || entryError) && <p className="storage-message" role="alert">{entryState.error || entryError}</p>}
+          <StorageError message={entryState.error || entryError} />
 
           {isEditingEntry ? (
             <form className="entry-editor" onSubmit={(event) => {
@@ -358,23 +358,11 @@ function App({ syncPanel, listenForSync }: {
                 hasAutoFocus
               />
 
-              <div className="editor-actions">
-                <MarginButton
-                  tone="primary"
-                  type="submit"
-                  disabled={entryDraft.trim() === ''}
-                >
-                  保存する
-                </MarginButton>
-
-                <MarginButton
-                  tone="ghost"
-                  type="button"
-                  onClick={cancelEditingEntry}
-                >
-                  やめる
-                </MarginButton>
-              </div>
+              <EditorActions
+                submit
+                saveDisabled={entryDraft.trim() === ''}
+                onCancel={cancelEditingEntry}
+              />
 
               {entry && (
                 <button className="delete-button" type="button" onClick={deleteEntry}>

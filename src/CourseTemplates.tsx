@@ -1,4 +1,6 @@
-import { MarginButton } from './ui/MarginControls'
+import { DeleteButton, EditorActions, MarginButton } from './ui/MarginControls'
+import { MarginField } from './ui/MarginField'
+import { TaskFormatField } from './TaskFormatField'
 import {
   forwardRef,
   useImperativeHandle,
@@ -291,20 +293,8 @@ function deleteCourse(course: Course) {
               </div>
 
               <span>{course.defaultFormat}</span>
-              <MarginButton
-  tone="secondary"
-  type="button"
-  onClick={() => startEditingCourse(course)}
->
-  編集する
-</MarginButton>
-<button
-  className="delete-task-button"
-  type="button"
-  onClick={() => deleteCourse(course)}
->
-  削除する
-</button>
+              <MarginButton onClick={() => startEditingCourse(course)}>編集する</MarginButton>
+              <DeleteButton onClick={() => deleteCourse(course)}>削除する</DeleteButton>
             </div>
           ))}
         </div>
@@ -342,66 +332,36 @@ function deleteCourse(course: Course) {
           <h2 className="section-label">{editingCourseId === null ? '授業を追加' : '授業を編集'}</h2>
           <div className="course-schedule-fields">
             <div className="form-field">
-              <label className="input-label" htmlFor="course-year">年度</label>
-              <select id="course-year" className="entry-input" value={courseDraft.academicYear}
-                onChange={(event) => updateCourseDraft('academicYear', Number(event.target.value))}>
-                {getYearOptions(courseDraft.academicYear, academicYear).map((year) => (
+              <MarginField as="select" id="course-year" label="年度" value={courseDraft.academicYear}
+                onValueChange={value => updateCourseDraft('academicYear', Number(value))}>
+                {getYearOptions(courseDraft.academicYear, academicYear).map(year => (
                   <option key={year} value={year}>{year}年度</option>
                 ))}
-              </select>
+              </MarginField>
             </div>
             <div className="form-field">
-              <label className="input-label" htmlFor="course-term">学期</label>
-              <select id="course-term" className="entry-input" value={courseDraft.term}
-                onChange={(event) => updateCourseDraft('term', Number(event.target.value) as Term)}>
-                {terms.map((value) => <option key={value} value={value}>{value}学期</option>)}
-              </select>
+              <MarginField as="select" id="course-term" label="学期" value={courseDraft.term}
+                onValueChange={value => updateCourseDraft('term', Number(value) as Term)}>
+                {terms.map(value => <option key={value} value={value}>{value}学期</option>)}
+              </MarginField>
             </div>
           </div>
           <div className="form-field">
-            <label
-              className="input-label"
-              htmlFor="course-name"
-            >
-              授業名
-            </label>
-
-            <input
+            <MarginField
               id="course-name"
+              label="授業名"
               ref={courseNameRef}
-              className="entry-input"
               type="text"
               value={courseDraft.name}
-              onChange={(event) =>
-                updateCourseDraft(
-                  'name',
-                  event.target.value,
-                )
-              }
+              onValueChange={value => updateCourseDraft('name', value)}
               placeholder="例：心理学概論"
             />
           </div>
 
           <div className="course-schedule-fields">
             <div className="form-field">
-              <label
-                className="input-label"
-                htmlFor="course-weekday"
-              >
-                曜日
-              </label>
-
-              <select
-                id="course-weekday"
-                className="entry-input"
-                value={courseDraft.weekday}
-                onChange={(event) =>
-                  updateCourseDraft(
-                    'weekday',
-                    event.target.value,
-                  )
-                }
-              >
+              <MarginField as="select" id="course-weekday" label="曜日" value={courseDraft.weekday}
+                onValueChange={value => updateCourseDraft('weekday', value)}>
                 {!['月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日', '日曜日'].includes(courseDraft.weekday) && (
                   <option value={courseDraft.weekday}>{courseDraft.weekday || '未設定'}</option>
                 )}
@@ -412,28 +372,12 @@ function deleteCourse(course: Course) {
                 <option value="金曜日">金曜日</option>
                 <option value="土曜日">土曜日</option>
                 <option value="日曜日">日曜日</option>
-              </select>
+              </MarginField>
             </div>
 
             <div className="form-field">
-              <label
-                className="input-label"
-                htmlFor="course-period"
-              >
-                時限
-              </label>
-
-              <select
-                id="course-period"
-                className="entry-input"
-                value={courseDraft.period}
-                onChange={(event) =>
-                  updateCourseDraft(
-                    'period',
-                    event.target.value,
-                  )
-                }
-              >
+              <MarginField as="select" id="course-period" label="時限" value={courseDraft.period}
+                onValueChange={value => updateCourseDraft('period', value)}>
                 {!['1限', '2限', '3限', '4限', '5限', '6限', '7限', '8限', 'その他'].includes(courseDraft.period) && (
                   <option value={courseDraft.period}>{courseDraft.period || '未設定'}</option>
                 )}
@@ -446,104 +390,55 @@ function deleteCourse(course: Course) {
                 <option value="7限">7限</option>
                 <option value="8限">8限</option>
                 <option value="その他">その他</option>
-              </select>
+              </MarginField>
             </div>
           </div>
 
           <div className="course-schedule-fields">
             <div className="form-field">
-              <label className="input-label" htmlFor="course-classroom">教室（任意）</label>
-              <input id="course-classroom" className="entry-input" value={courseDraft.classroom}
-                onChange={(event) => updateCourseDraft('classroom', event.target.value)} />
+              <MarginField id="course-classroom" label="教室（任意）" value={courseDraft.classroom}
+                onValueChange={value => updateCourseDraft('classroom', value)} />
             </div>
             <div className="form-field">
-              <label className="input-label" htmlFor="course-teacher">教員（任意）</label>
-              <input id="course-teacher" className="entry-input" value={courseDraft.teacher}
-                onChange={(event) => updateCourseDraft('teacher', event.target.value)} />
+              <MarginField id="course-teacher" label="教員（任意）" value={courseDraft.teacher}
+                onValueChange={value => updateCourseDraft('teacher', value)} />
             </div>
           </div>
 
           <div className="form-field">
-            <label
-              className="input-label"
-              htmlFor="course-format"
-            >
-              標準の課題形式
-            </label>
-
-            <select
+            <TaskFormatField
               id="course-format"
-              className="entry-input"
+              label="標準の課題形式"
               value={courseDraft.defaultFormat}
-              onChange={(event) =>
-                updateCourseDraft(
-                  'defaultFormat',
-                  event.target.value,
-                )
-              }
-            >
-              <option value="Word">Word</option>
-              <option value="PDFを読む">
-                PDFを読む
-              </option>
-              <option value="学校のWebシステム">
-                学校のWebシステム
-              </option>
-              <option value="紙">紙</option>
-              <option value="その他">その他</option>
-            </select>
+              onValueChange={value => updateCourseDraft('defaultFormat', value)}
+            />
           </div>
 
           <div className="form-field">
-            <label
-              className="input-label"
-              htmlFor="course-first-step"
-            >
-              標準の最初の入口
-            </label>
-
-            <input
+            <MarginField
               id="course-first-step"
-              className="entry-input"
+              label="標準の最初の入口"
               type="text"
               value={courseDraft.defaultFirstStep}
-              onChange={(event) =>
-                updateCourseDraft(
-                  'defaultFirstStep',
-                  event.target.value,
-                )
-              }
+              onValueChange={value => updateCourseDraft('defaultFirstStep', value)}
               placeholder="例：課題ページを開いて設問を読む"
             />
           </div>
 
           {courseError && <p className="weekly-editor-error" role="alert">{courseError}</p>}
 
-          <div className="editor-actions">
-            <MarginButton
-              tone="primary"
-              type="button"
-              onClick={saveCourse}
-              disabled={courseDraft.name.trim() === ''}
-            >
-              保存する
-            </MarginButton>
-
-            <MarginButton
-              tone="ghost"
-              type="button"
-              onClick={cancelAddingCourse}
-            >
-              やめる
-            </MarginButton>
-          </div>
+          <EditorActions
+            saveDisabled={courseDraft.name.trim() === ''}
+            onSave={saveCourse}
+            onCancel={cancelAddingCourse}
+          />
           {editingCourseId !== null && (
-            <button className="delete-task-button" type="button" onClick={() => {
+            <DeleteButton onClick={() => {
               const course = courses.find((item) => item.id === editingCourseId)
               if (course) deleteCourse(course)
             }}>
               授業を削除する
-            </button>
+            </DeleteButton>
           )}
         </div>
       )}

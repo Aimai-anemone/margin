@@ -1,4 +1,6 @@
 import { Fragment, useRef, useState } from 'react'
+import { DeleteButton, DetailCloseButton } from './ui/MarginControls'
+import { MarginField } from './ui/MarginField'
 import { type Course } from './CourseStorage'
 import { courseWeekdays, getYearOptions, terms, type Term, type TimetableSettings } from './TimetableStorage'
 import { storageFailureMessage } from './StorageSafety'
@@ -88,20 +90,18 @@ function CourseTimetable({
 
       <div className="course-schedule-fields course-timetable-selection">
         <div className="form-field">
-          <label className="input-label" htmlFor="timetable-year">年度</label>
-          <select id="timetable-year" className="entry-input" value={settings.academicYear} disabled={!!settingsLoadError}
-            onChange={(event) => selectTerm(Number(event.target.value), settings.term)}>
+          <MarginField as="select" id="timetable-year" label="年度" value={settings.academicYear}
+            disabled={!!settingsLoadError} onValueChange={value => selectTerm(Number(value), settings.term)}>
             {getYearOptions(settings.academicYear, ...courses.map((course) => course.academicYear)).map((year) => (
               <option key={year} value={year}>{year}年度</option>
             ))}
-          </select>
+          </MarginField>
         </div>
         <div className="form-field">
-          <label className="input-label" htmlFor="timetable-term">学期</label>
-          <select id="timetable-term" className="entry-input" value={settings.term} disabled={!!settingsLoadError}
-            onChange={(event) => selectTerm(settings.academicYear, Number(event.target.value) as Term)}>
+          <MarginField as="select" id="timetable-term" label="学期" value={settings.term}
+            disabled={!!settingsLoadError} onValueChange={value => selectTerm(settings.academicYear, Number(value) as Term)}>
             {terms.map((term) => <option key={term} value={term}>{term}学期</option>)}
-          </select>
+          </MarginField>
         </div>
       </div>
       {settingsLoadError && <p className="weekly-editor-error" role="alert">{settingsLoadError} 時間割は一時的な設定で表示しています。</p>}
@@ -224,13 +224,7 @@ function CourseTimetable({
               <p className="section-label">授業の詳細</p>
               <h3 id="course-detail-name">{selectedCourse.name}</h3>
             </div>
-            <button
-              className="detail-close-button"
-              type="button"
-              onClick={() => setSelectedCourseId(null)}
-            >
-              閉じる
-            </button>
+            <DetailCloseButton onClose={() => setSelectedCourseId(null)} />
           </div>
 
           {(selectedCourse.classroom || selectedCourse.teacher || selectedCourse.defaultFormat !== '' || selectedCourse.defaultFirstStep !== '') && (
@@ -277,10 +271,7 @@ function CourseTimetable({
             >
               編集する
             </button>
-            <button className="delete-task-button" type="button"
-              onClick={() => onDeleteCourse(selectedCourse.id)}>
-              授業を削除する
-            </button>
+            <DeleteButton onClick={() => onDeleteCourse(selectedCourse.id)}>授業を削除する</DeleteButton>
           </div>
         </div>
       )}

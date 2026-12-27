@@ -1,4 +1,5 @@
-import { MarginButton } from './ui/MarginControls'
+import { DeleteButton, EditorActions, StorageError } from './ui/MarginControls'
+import { MarginField } from './ui/MarginField'
 import { useState } from 'react'
 import { storageFailureMessage } from './StorageSafety'
 import { createId } from './IdGeneration'
@@ -208,7 +209,7 @@ function LoosePlanPanel({
   if (loadError) return (
     <section className="card loose-plan-panel">
       <h2 className="loose-plan-panel-title">{heading}</h2>
-      <p className="storage-message" role="alert">{loadError}</p>
+      <StorageError message={loadError} />
     </section>
   )
 
@@ -275,7 +276,7 @@ function LoosePlanPanel({
         </div>
       )}
 
-      {planError && <p className="storage-message" role="alert">{planError}</p>}
+      <StorageError message={planError} />
       {(!collapsible || isExpanded) && (
         <div className="loose-plan-panel-content">
           {compact ? (
@@ -414,39 +415,25 @@ function LoosePlanPanel({
               </p>
 
               <div className="form-field">
-                <label className="input-label" htmlFor="loose-plan-title">
-                  予定名
-                </label>
-                <input
+                <MarginField
                   id="loose-plan-title"
-                  className="entry-input"
+                  label="予定名"
                   type="text"
                   value={planDraft.title}
-                  onChange={(event) =>
-                    setPlanDraft((currentPlan) => ({
-                      ...currentPlan,
-                      title: event.target.value,
-                    }))
-                  }
+                  onValueChange={title => setPlanDraft(current => ({ ...current, title }))}
                   placeholder="例：洗濯をする"
                   autoFocus
                 />
               </div>
 
               <div className="form-field">
-                <label className="input-label" htmlFor="loose-plan-memo">
-                  メモ（任意）
-                </label>
-                <textarea
+                <MarginField
+                  as="textarea"
                   id="loose-plan-memo"
-                  className="entry-input loose-plan-memo-input"
+                  label="メモ（任意）"
+                  className="loose-plan-memo-input"
                   value={planDraft.memo}
-                  onChange={(event) =>
-                    setPlanDraft((currentPlan) => ({
-                      ...currentPlan,
-                      memo: event.target.value,
-                    }))
-                  }
+                  onValueChange={memo => setPlanDraft(current => ({ ...current, memo }))}
                   placeholder="例：洗剤を買う"
                   rows={4}
                 />
@@ -466,31 +453,12 @@ function LoosePlanPanel({
                 完了にする
               </label>
 
-              <div className="editor-actions">
-                <MarginButton
-                  tone="primary"
-                  type="button"
-                  onClick={savePlan}
-                >
-                  保存する
-                </MarginButton>
-                <MarginButton
-                  tone="ghost"
-                  type="button"
-                  onClick={cancelEditingPlan}
-                >
-                  やめる
-                </MarginButton>
-              </div>
+              <EditorActions onSave={savePlan} onCancel={cancelEditingPlan} />
 
               {editingPlanId !== null && (
-                <button
-                  className="delete-task-button loose-plan-delete-button"
-                  type="button"
-                  onClick={deletePlan}
-                >
+                <DeleteButton className="loose-plan-delete-button" onClick={deletePlan}>
                   予定を削除する
-                </button>
+                </DeleteButton>
               )}
             </div>
           )}

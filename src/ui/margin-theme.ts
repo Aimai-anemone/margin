@@ -1,11 +1,22 @@
 import { defineTheme } from '@astryxdesign/core/theme'
 import { neutralTheme } from '@astryxdesign/theme-neutral/built'
 
-// A quiet paper surface, blue-grey actions, and the existing scenery's warmth.
+// Shared by the library controls and Margin's own CSS.
+const palette = {
+  paper: '#f7f7f2',
+  surface: '#fffefa',
+  subtle: '#eff1eb',
+  ink: '#26343a',
+  muted: '#5f6d70',
+  accent: '#355a66',
+  selection: '#e7eef0',
+  inputBorder: '#a4b3b2',
+}
+
 export const marginTheme = defineTheme({
   name: 'margin',
   extends: neutralTheme,
-  color: { accent: '#355a66', neutralStyle: 'warm' },
+  color: { accent: palette.accent, neutralStyle: 'warm' },
   typography: {
     body: { family: 'system-ui', fallbacks: '-apple-system, "Yu Gothic", sans-serif' },
     heading: { family: 'system-ui', fallbacks: '-apple-system, "Yu Gothic", sans-serif' },
@@ -13,25 +24,26 @@ export const marginTheme = defineTheme({
   radius: { base: 4, multiplier: 1 },
   motion: { fast: 140, medium: 200, character: 'crisp' },
   tokens: {
-    '--color-background-body': '#f7f7f2',
-    '--color-background-surface': '#fffefa',
-    '--color-text-primary': '#26343a',
-    '--color-text-secondary': '#5f6d70',
+    '--color-background-body': palette.paper,
+    '--color-background-surface': palette.surface,
+    '--color-text-primary': palette.ink,
+    '--color-text-secondary': palette.muted,
     '--color-on-accent': '#ffffff',
   },
   localTokens: {
-    '--color-page': '#f7f7f2', '--color-outer': '#eceee9',
-    '--color-surface': '#fffefa', '--color-surface-subtle': '#eff1eb',
-    '--color-control': '#fffefa', '--color-text': '#26343a',
-    '--color-text-muted': '#5f6d70', '--color-text-control': '#26343a',
-    '--color-text-cancel': '#5f6d70', '--color-border-control': '#c7cfcb',
-    '--color-border-input': '#a4b3b2', '--color-accent-soft': '#e7eef0',
-    '--color-accent-text': '#355a66', '--color-selected-surface': '#e7eef0',
-    '--color-selected-border': '#355a66', '--color-segment-surface': '#eff1eb',
-    '--color-segment-border': '#a4b3b2', '--color-input-focus': '#355a66',
-    '--color-disabled-surface': '#eff1eb', '--color-disabled-text': '#6c787a',
-    '--space-card': '16px', '--radius-card': '12px', '--radius-control': '10px',
-    '--radius-segment': '8px', '--focus-ring-color': '#355a66',
+    '--color-page': palette.paper, '--color-outer': '#eceee9',
+    '--color-surface': palette.surface, '--color-surface-subtle': palette.subtle,
+    '--color-control': palette.surface, '--color-text': palette.ink,
+    '--color-text-muted': palette.muted, '--color-text-control': palette.ink,
+    '--color-text-cancel': palette.muted, '--color-border-control': '#c7cfcb',
+    '--color-border-input': palette.inputBorder, '--color-accent-soft': palette.selection,
+    '--color-accent-text': palette.accent, '--color-selected-surface': palette.selection,
+    '--color-selected-border': palette.accent, '--color-segment-surface': palette.subtle,
+    '--color-segment-border': palette.inputBorder, '--color-input-focus': palette.accent,
+    '--color-disabled-surface': palette.subtle, '--color-disabled-text': '#6c787a',
+    '--focus-ring-color': palette.accent,
+    '--space-card': 'var(--space-4)', '--radius-card': 'var(--radius-medium)',
+    '--radius-control': '10px', '--radius-segment': 'var(--radius-small)',
     '--margin-content-width': '760px', '--margin-reading-width': '600px',
     '--margin-scenery-width': '390px',
     '--margin-page-padding': '20px', '--margin-title-size': '26px',

@@ -1,4 +1,4 @@
-/* App-only presentation. Timetable and weekly coordinate rules stay in App.css. */
+/* App-only presentation. Grid geometry lives in styles/courses.css and styles/weekly.css. */
 .app {
   max-width: var(--margin-content-width);
   padding-bottom: calc(var(--margin-nav-space) + env(safe-area-inset-bottom));
@@ -18,7 +18,7 @@
 .app .today-editorial-header { gap: var(--space-1); }
 .app .today-editorial-header .today-date {
   font-size: var(--margin-date-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: normal;
   line-height: 1.4;
 }
@@ -70,7 +70,7 @@
   padding-inline: var(--space-1);
   font-size: var(--font-size-caption);
 }
-.app .habit-quick-choice[aria-pressed="true"] { font-weight: 700; }
+.app .habit-quick-choice[aria-pressed="true"] { font-weight: var(--font-weight-bold); }
 .app .today-five-minute-count { margin-block: var(--space-2); }
 .app .today-five-minute-count,
 .app .five-minute-clock { font-variant-numeric: tabular-nums; }
@@ -86,7 +86,6 @@
   outline-offset: var(--focus-ring-offset);
 }
 .app .entry-input {
-  min-height: var(--control-height-compact);
   border-radius: var(--radius-control);
   font-size: var(--font-size-input);
   background: var(--color-control);
@@ -95,7 +94,7 @@
 }
 .app .entry-input:focus { border-color: var(--color-accent); }
 .app textarea.entry-input { line-height: var(--line-height-body); }
-.app .input-label { font-size: var(--font-size-label); font-weight: 600; }
+.app .input-label { font-size: var(--font-size-label); font-weight: var(--font-weight-semibold); }
 .app .secondary-button,
 .app .cancel-button {
   min-height: var(--control-height-compact);
@@ -178,7 +177,7 @@
   white-space: normal;
   overflow-wrap: anywhere;
   text-align: left;
-  line-height: 1.5;
+  line-height: var(--line-height-compact);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -192,7 +191,7 @@
   backdrop-filter: none;
 }
 .app .nav-item { min-height: var(--control-height); font-size: var(--font-size-caption); border-radius: var(--radius-control); }
-.app .nav-item.active { background: var(--color-accent-soft); color: var(--color-accent-text); font-weight: 700; }
+.app .nav-item.active { background: var(--color-accent-soft); color: var(--color-accent-text); font-weight: var(--font-weight-bold); }
 .app .nav-symbol { font-size: var(--font-size-body); }
 
 @media (min-width: 720px) {

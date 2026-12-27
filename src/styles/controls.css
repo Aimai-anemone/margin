@@ -1,0 +1,315 @@
+.card {
+  padding: var(--space-card);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+}
+
+.primary-card {
+  border-color: #d6dcd2;
+  background-color: var(--color-surface-subtle);
+}
+
+.section-label {
+  margin: 0 0 9px;
+  color: #70736b;
+  font-size: var(--font-size-caption);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}
+
+.card-title {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-action);
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+}
+
+.primary-card .card-title {
+  font-size: 23px;
+}
+
+.supporting-text {
+  margin: 10px 0 18px;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background-color: #eceee8;
+  color: #5e6259;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-action);
+}
+
+.primary-button,
+.secondary-button {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 11px var(--space-4);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-action);
+  cursor: pointer;
+}
+
+.primary-button {
+  border: var(--border-width) solid var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.secondary-button {
+  border: var(--border-width) solid var(--color-border-control);
+  background-color: var(--color-control);
+  color: var(--color-text-control);
+}
+
+.primary-button:hover {
+  background-color: #263529;
+}
+
+.secondary-button:hover {
+  background-color: #f6f7f3;
+}
+
+.primary-button:active,
+.secondary-button:active,
+.text-button:active,
+.nav-item:active {
+  transform: scale(0.98);
+}
+
+.closing-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 4px 10px;
+}
+
+.closing-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 620;
+  line-height: 1.5;
+}
+
+.text-button {
+  flex-shrink: 0;
+  padding: 10px 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-accent-text);
+  font-size: var(--font-size-support);
+  font-weight: 680;
+  cursor: pointer;
+}
+
+.entry-editor {
+  display: grid;
+  gap: 14px;
+}
+
+.input-label {
+  color: #4f534c;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-action);
+}
+
+.entry-input {
+  width: 100%;
+  min-height: var(--control-height-input);
+  padding: var(--space-3) 14px;
+  border: var(--border-width) solid var(--color-border-input);
+  border-radius: var(--radius-medium);
+  outline: none;
+  background-color: var(--color-control);
+  color: var(--color-text);
+  font-size: var(--font-size-input);
+  line-height: var(--line-height-compact);
+}
+
+.entry-input::placeholder {
+  color: #999c94;
+}
+
+.entry-input:focus {
+  border-color: var(--color-input-focus);
+  box-shadow: 0 0 0 3px rgba(82, 100, 86, 0.12);
+}
+
+.entry-input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.editor-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.cancel-button {
+  min-height: var(--control-height);
+  padding: 11px 17px;
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background-color: transparent;
+  color: var(--color-text-cancel);
+  font-size: var(--font-size-body);
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.cancel-button:hover {
+  background-color: #f0f2ed;
+}
+
+.cancel-button:active {
+  transform: scale(0.98);
+}
+
+.primary-button:disabled {
+  border-color: #cdd1ca;
+  background-color: #cdd1ca;
+  color: #777b73;
+  cursor: not-allowed;
+}
+
+.delete-button {
+  justify-self: start;
+  min-height: var(--control-height-compact);
+  padding: 7px 0;
+  border: 0;
+  background-color: transparent;
+  color: #8a4f4b;
+  font-size: var(--font-size-support);
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  color: #723d39;
+  text-decoration: underline;
+}
+
+.delete-button:active {
+  transform: scale(0.98);
+}
+
+.form-field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+select.entry-input {
+  appearance: auto;
+  cursor: pointer;
+}
+
+.delete-task-button {
+  grid-column: 1 / -1;
+  min-height: var(--control-height);
+  padding: 11px 17px;
+  border: 1px solid #decfcd;
+  border-radius: 13px;
+  background-color: #fffafa;
+  color: #884944;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-action);
+  cursor: pointer;
+}
+
+.delete-task-button:hover {
+  border-color: #cfb7b4;
+  background-color: #fbf2f1;
+}
+
+.delete-task-button:active {
+  transform: scale(0.98);
+}
+
+.today-tab-panel .primary-button,
+.today-tab-panel .secondary-button,
+.today-tab-panel .cancel-button,
+.habits-page .primary-button,
+.habits-page .secondary-button,
+.habits-page .cancel-button,
+.settings-page .primary-button,
+.settings-page .secondary-button,
+.settings-page .entry-input {
+  border-radius: var(--radius-small);
+}
+
+.today-tab-panel .primary-button:hover,
+.habits-page .primary-button:hover,
+.settings-page .primary-button:hover {
+  background: var(--color-accent);
+  filter: brightness(.92);
+}
+
+/* 「今日」の内側に開く専用画面でも、見出しはカード本文と区別する。 */
+header:is(.end-of-day-header, .five-minute-heading, .records-heading) > .card-title {
+  color: var(--color-text);
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+}
+
+.end-of-day-date,
+.record-date {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+}
+
+.end-of-day-page .entry-input,
+.five-minute-page .entry-input,
+.tasks-list-section .entry-input,
+.weekly-schedule .entry-input {
+  border-color: var(--color-border-input);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+}
+
+.end-of-day-page .primary-button,
+.five-minute-page .primary-button,
+.tasks-list-section .primary-button,
+.weekly-schedule .primary-button,
+.records-page .primary-button {
+  border-radius: var(--radius-small);
+}
+
+.tasks-list-section .badge,
+.course-timetable .badge,
+.weekly-schedule .badge {
+  border-radius: 6px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.tasks-list-section .restore-task-button,
+.tasks-list-section .secondary-button,
+.weekly-schedule .secondary-button {
+  min-height: var(--control-height-compact);
+  border-color: var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.app .primary-button:hover {
+  background: var(--color-accent);
+  filter: brightness(.93);
+}

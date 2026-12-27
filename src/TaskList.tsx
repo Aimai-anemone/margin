@@ -1,6 +1,9 @@
-import { MarginButton } from './ui/MarginControls'
+import { DeleteButton, DetailCloseButton, EditorActions, MarginButton, StorageError } from './ui/MarginControls'
+import { MarginField } from './ui/MarginField'
+import { TaskFormatField } from './TaskFormatField'
 import {
   forwardRef,
+  type Ref,
   useImperativeHandle,
   useRef,
   useState,
@@ -18,6 +21,62 @@ const emptyTask: TaskDraft = {
   format: '学校のWebシステム',
   firstStep: '',
 }
+
+type TaskFieldsProps = {
+  mode: 'new' | 'edit'
+  draft: TaskDraft
+  onChange: (field: keyof TaskDraft, value: string) => void
+  titleRef?: Ref<HTMLInputElement>
+  invalidDeadline?: boolean
+}
+
+function TaskFields({ mode, draft, onChange, titleRef, invalidDeadline }: TaskFieldsProps) {
+  return (
+    <>
+      <div className="form-field">
+        <MarginField
+          id={`${mode}-task-title`}
+          label="課題名"
+          type="text"
+          ref={titleRef}
+          autoFocus={mode === 'edit'}
+          value={draft.title}
+          onValueChange={value => onChange('title', value)}
+          placeholder={mode === 'new' ? '例：心理学リアクションペーパー' : undefined}
+        />
+      </div>
+      <div className="form-field">
+        <MarginField
+          id={`${mode}-task-deadline`}
+          label="締切"
+          type="datetime-local"
+          value={draft.deadline}
+          onValueChange={value => onChange('deadline', value)}
+          hint={invalidDeadline ? '保存済みの締切を確認できません。必要に応じて締切を選び直してください。' : undefined}
+        />
+      </div>
+      <div className="form-field">
+        <TaskFormatField
+          id={`${mode}-task-format`}
+          label="課題の形式"
+          value={draft.format}
+          onValueChange={value => onChange('format', value)}
+        />
+      </div>
+      <div className="form-field">
+        <MarginField
+          id={`${mode}-task-first-step`}
+          label="最初の入口"
+          type="text"
+          value={draft.firstStep}
+          onValueChange={value => onChange('firstStep', value)}
+          placeholder="例：課題ページを開いて設問を読む"
+        />
+      </div>
+    </>
+  )
+}
+
 type TaskListProps = {
   courses: Course[]
 }
@@ -311,7 +370,7 @@ function deleteSelectedTask() {
         </span>
       </div>
 
-      {(taskState.error || taskError) && <p className="storage-message" role="alert">{taskState.error || taskError}</p>}
+      <StorageError message={taskState.error || taskError} />
       {sortedTasks.length > 0 && (
   <div className="task-list">
     {sortedTasks.map((task) => {
@@ -353,17 +412,10 @@ function deleteSelectedTask() {
         <h3>{selectedTask.title}</h3>
       </div>
 
-      <button
-        className="detail-close-button"
-        type="button"
-        onClick={() => {
-  setSelectedTaskId(null)
-  setIsEditingSelectedTask(false)
-}}
-
-      >
-        閉じる
-      </button>
+      <DetailCloseButton onClose={() => {
+        setSelectedTaskId(null)
+        setIsEditingSelectedTask(false)
+      }} />
     </div>
 
     <div className="task-detail-row">
@@ -407,144 +459,29 @@ function deleteSelectedTask() {
       完了にする
     </button>
 
-    <button
-      className="delete-task-button"
-      type="button"
-      onClick={deleteSelectedTask}
-    >
-      削除する
-    </button>
+    <DeleteButton onClick={deleteSelectedTask}>削除する</DeleteButton>
   </div>
 )}
   </div>
 )}
 
-{selectedTask && isEditingSelectedTask && (
-  <div className="task-editor selected-task-editor">
-    <p className="section-label">課題を編集</p>
-
-    <div className="form-field">
-      <label
-        className="input-label"
-        htmlFor="edit-task-title"
-      >
-        課題名
-      </label>
-
-      <input
-        id="edit-task-title"
-        className="entry-input"
-        type="text"
-        value={taskDraft.title}
-        onChange={(event) =>
-          updateTaskDraft(
-            'title',
-            event.target.value,
-          )
-        }
-        autoFocus
-      />
-    </div>
-
-    <div className="form-field">
-      <label
-        className="input-label"
-        htmlFor="edit-task-deadline"
-      >
-        締切
-      </label>
-
-      <input
-        id="edit-task-deadline"
-        className="entry-input"
-        type="datetime-local"
-        value={taskDraft.deadline}
-        onChange={(event) =>
-          updateTaskDraft(
-            'deadline',
-            event.target.value,
-          )
-        }
-      />
-      {!isValidTaskDeadline(selectedTask.deadline) && (
-        <p className="supporting-text">保存済みの締切を確認できません。必要に応じて締切を選び直してください。</p>
+      {selectedTask && isEditingSelectedTask && (
+        <div className="task-editor selected-task-editor">
+          <p className="section-label">課題を編集</p>
+          <TaskFields
+            mode="edit"
+            draft={taskDraft}
+            onChange={updateTaskDraft}
+            invalidDeadline={!isValidTaskDeadline(selectedTask.deadline)}
+          />
+          <EditorActions
+            saveLabel="変更を保存する"
+            saveDisabled={taskDraft.title.trim() === ''}
+            onSave={saveEditedTask}
+            onCancel={cancelEditingSelectedTask}
+          />
+        </div>
       )}
-    </div>
-
-    <div className="form-field">
-      <label
-        className="input-label"
-        htmlFor="edit-task-format"
-      >
-        課題の形式
-      </label>
-
-      <select
-        id="edit-task-format"
-        className="entry-input"
-        value={taskDraft.format}
-        onChange={(event) =>
-          updateTaskDraft(
-            'format',
-            event.target.value,
-          )
-        }
-      >
-        <option value="Word">Word</option>
-        <option value="PDFを読む">PDFを読む</option>
-
-        <option value="学校のWebシステム">
-          学校のWebシステム
-        </option>
-
-        <option value="紙">紙</option>
-        <option value="その他">その他</option>
-      </select>
-    </div>
-
-    <div className="form-field">
-      <label
-        className="input-label"
-        htmlFor="edit-task-first-step"
-      >
-        最初の入口
-      </label>
-
-      <input
-        id="edit-task-first-step"
-        className="entry-input"
-        type="text"
-        value={taskDraft.firstStep}
-        onChange={(event) =>
-          updateTaskDraft(
-            'firstStep',
-            event.target.value,
-          )
-        }
-        placeholder="例：課題ページを開いて設問を読む"
-      />
-    </div>
-
-    <div className="editor-actions">
-      <MarginButton
-        tone="primary"
-        type="button"
-        onClick={saveEditedTask}
-        disabled={taskDraft.title.trim() === ''}
-      >
-        変更を保存する
-      </MarginButton>
-
-      <MarginButton
-        tone="ghost"
-        type="button"
-        onClick={cancelEditingSelectedTask}
-      >
-        やめる
-      </MarginButton>
-    </div>
-  </div>
-)}
 
       {!isAddingTask && (
         <>
@@ -568,156 +505,33 @@ function deleteSelectedTask() {
       {isAddingTask && (
         <div className="task-editor" ref={taskFormRef}>
           {courses.length > 0 && (
-  <div className="form-field">
-    <label
-      className="input-label"
-      htmlFor="new-task-course"
-    >
-      授業テンプレート
-    </label>
-
-    <select
-      id="new-task-course"
-      className="entry-input"
-      value={selectedCourseId}
-      onChange={(event) =>
-        selectCourse(event.target.value)
-      }
-    >
-      <option value="">授業を選択してください</option>
-
-      {courses.map((course) => (
-        <option
-          key={course.id}
-          value={course.id}
-        >
-          {course.name}（{course.weekday}・
-          {course.period}）
-        </option>
-      ))}
-    </select>
-  </div>
-)}
-          <div className="form-field">
-            <label
-              className="input-label"
-              htmlFor="new-task-title"
-            >
-              課題名
-            </label>
-
-            <input
-              id="new-task-title"
-              ref={taskTitleRef}
-              className="entry-input"
-              type="text"
-              value={taskDraft.title}
-              onChange={(event) =>
-                updateTaskDraft(
-                  'title',
-                  event.target.value,
-                )
-              }
-              placeholder="例：心理学リアクションペーパー"
-            />
-          </div>
-
-          <div className="form-field">
-  <label
-    className="input-label"
-    htmlFor="new-task-deadline"
-  >
-    締切
-  </label>
-
-  <input
-    id="new-task-deadline"
-    className="entry-input"
-    type="datetime-local"
-    value={taskDraft.deadline}
-    onChange={(event) =>
-      updateTaskDraft(
-        'deadline',
-        event.target.value,
-      )
-    }
-  />
-</div>
-
-<div className="form-field">
-  <label
-    className="input-label"
-    htmlFor="new-task-format"
-  >
-    課題の形式
-  </label>
-
-  <select
-    id="new-task-format"
-    className="entry-input"
-    value={taskDraft.format}
-    onChange={(event) =>
-      updateTaskDraft(
-        'format',
-        event.target.value,
-      )
-    }
-  >
-    <option value="Word">Word</option>
-    <option value="PDFを読む">PDFを読む</option>
-    <option value="学校のWebシステム">
-      学校のWebシステム
-    </option>
-    <option value="紙">紙</option>
-    <option value="その他">その他</option>
-  </select>
-</div>
-
-<div className="form-field">
-  <label
-    className="input-label"
-    htmlFor="new-task-first-step"
-  >
-    最初の入口
-  </label>
-
-  <input
-    id="new-task-first-step"
-    className="entry-input"
-    type="text"
-    value={taskDraft.firstStep}
-    onChange={(event) =>
-      updateTaskDraft(
-        'firstStep',
-        event.target.value,
-      )
-    }
-    placeholder="例：課題ページを開いて設問を読む"
-  />
-</div>
-
-          <div className="editor-actions">
-  <MarginButton
-    tone="primary"
-    type="button"
-    onClick={addTask}
-    disabled={taskDraft.title.trim() === ''}
-  >
-    保存する
-  </MarginButton>
-
-  <MarginButton
-    tone="ghost"
-    type="button"
-    onClick={() => {
-      setTaskDraft(emptyTask)
-      setSelectedCourseId('')
-      setIsAddingTask(false)
-    }}
-  >
-    やめる
-  </MarginButton>
-</div>
+            <div className="form-field">
+              <MarginField
+                as="select"
+                id="new-task-course"
+                label="授業テンプレート"
+                value={selectedCourseId}
+                onValueChange={selectCourse}
+              >
+                <option value="">授業を選択してください</option>
+                {courses.map(course => (
+                  <option key={course.id} value={course.id}>
+                    {course.name}（{course.weekday}・{course.period}）
+                  </option>
+                ))}
+              </MarginField>
+            </div>
+          )}
+          <TaskFields mode="new" draft={taskDraft} onChange={updateTaskDraft} titleRef={taskTitleRef} />
+          <EditorActions
+            saveDisabled={taskDraft.title.trim() === ''}
+            onSave={addTask}
+            onCancel={() => {
+              setTaskDraft(emptyTask)
+              setSelectedCourseId('')
+              setIsAddingTask(false)
+            }}
+          />
         </div>
       )}
 

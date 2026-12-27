@@ -1,0 +1,310 @@
+.task-editor {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.task-summary {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.task-meta {
+  margin: 0;
+  color: #686b64;
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}
+
+.task-first-step {
+  padding: 14px;
+  border: 1px solid #e0e2dc;
+  border-radius: var(--radius-medium);
+  background-color: #f6f7f3;
+}
+
+.task-first-step p:last-child {
+  margin: 0;
+  color: #30332e;
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}
+
+.task-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.task-list-item {
+  padding: 14px;
+  border: 1px solid #e0e2dc;
+  border-radius: 13px;
+  background-color: #f8f9f6;
+}
+
+.task-list-item h3 {
+  margin: 0;
+  color: #282b26;
+  font-size: 16px;
+  font-weight: var(--font-weight-action);
+  line-height: 1.5;
+}
+
+.task-list-item p {
+  margin: 7px 0 0;
+  color: #6b6e66;
+  font-size: var(--font-size-support);
+  line-height: 1.5;
+}
+
+.selected-task-editor {
+  margin: 16px 0;
+  padding: var(--space-4);
+  border: 1px solid #d8dcd5;
+  border-radius: 14px;
+  background-color: #fcfcfa;
+}
+
+.task-detail-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.complete-task-button {
+  min-height: var(--control-height);
+  padding: 11px 17px;
+  border: 1px solid #cfd8cd;
+  border-radius: 13px;
+  background-color: #f3f7f1;
+  color: #3f5a43;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-action);
+  cursor: pointer;
+}
+
+.complete-task-button:hover {
+  border-color: #b9c8b6;
+  background-color: #eaf1e7;
+}
+
+.complete-task-button:active {
+  transform: scale(0.98);
+}
+
+.completed-tasks-section {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: var(--space-4);
+  border-top: 1px solid #e0e2dc;
+}
+
+.completed-tasks-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--control-height-compact);
+  padding: 10px 0;
+  border: 0;
+  background-color: transparent;
+  color: #585c54;
+  font-size: var(--font-size-support);
+  font-weight: var(--font-weight-action);
+  cursor: pointer;
+}
+
+.completed-tasks-toggle:hover {
+  color: #304034;
+}
+
+.completed-task-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.completed-task-item {
+  display: grid;
+  gap: 10px;
+  padding: 12px 13px;
+  border: 1px solid #e1e3dd;
+  border-radius: 11px;
+  background-color: #f5f6f3;
+}
+
+.completed-task-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.completed-task-title {
+  color: #71746d;
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: line-through;
+}
+
+.completed-task-status {
+  flex-shrink: 0;
+  color: #788078;
+  font-size: var(--font-size-caption);
+}
+
+.restore-task-button {
+  justify-self: start;
+  padding: 7px 10px;
+  border: 1px solid #d3d8d0;
+  border-radius: 9px;
+  background-color: #ffffff;
+  color: #465448;
+  font-size: var(--font-size-caption);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.restore-task-button:hover {
+  border-color: #bdc7ba;
+  background-color: #eef3ec;
+}
+
+.restore-task-button:active {
+  transform: scale(0.98);
+}
+
+.tasks-list-section,
+.course-timetable {
+  min-width: 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.tasks-list-section .card-title,
+.course-timetable .card-title {
+  font-size: var(--font-size-title);
+}
+
+.tasks-list-section .task-list {
+  gap: 0;
+  margin: var(--space-3) 0;
+}
+
+.tasks-list-section .task-list-item {
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-3) 2px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tasks-list-section .task-list-item h3 {
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.tasks-list-section .task-list-item p,
+.tasks-list-section .task-meta {
+  color: var(--color-text-muted);
+}
+
+.tasks-list-section .task-detail,
+.tasks-list-section .task-editor {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-subtle);
+}
+
+.tasks-list-section .task-detail h3 {
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+}
+
+.tasks-list-section .task-detail-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.tasks-list-section .task-detail-header > :first-child {
+  min-width: 0;
+}
+
+.tasks-list-section .detail-close-button {
+  flex: none;
+  min-height: var(--control-height-compact);
+  min-width: var(--control-height-compact);
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-control);
+  color: var(--color-accent-text);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tasks-list-section .task-detail-row,
+.tasks-list-section .task-detail-step {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tasks-list-section .task-detail-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.tasks-list-section .task-detail-row span {
+  color: var(--color-text-muted);
+}
+
+.tasks-list-section .task-detail-row strong {
+  overflow-wrap: anywhere;
+  font-weight: var(--font-weight-medium);
+}
+
+.tasks-list-section .task-first-step {
+  border-color: var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+}
+
+.tasks-list-section .completed-task-item {
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.tasks-list-section > .secondary-button {
+  background: var(--color-accent-soft);
+}
+
+.tasks-list-section .complete-task-button {
+  border-color: var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.tasks-list-section .delete-task-button {
+  border-color: var(--color-border);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-danger);
+}
